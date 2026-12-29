@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIViewbox type="UIViewbox">
+  <Name>MONEY_SCALER</Name>
+  <Visible value="false"/>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+    </params>
+  </LayoutParams>
+  <SpecializedLayoutParams>
+    <Item type="rage__SpecializedParamInstanceAsset">
+      <params type="rage__ViewboxParams">
+        <stretchDirection>STRETCH_DIRECTION_BOTH</stretchDirection>
+        <stretchType>STRETCH_TYPE_UNIFORM</stretchType>
+      </params>
+    </Item>
+  </SpecializedLayoutParams>
+  <Children>
+    <Item type="UIObject">
+      <Name>PLAYER_MONEY</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+          <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+          <width value="843"/>
+          <height value="30"/>
+        </params>
+      </LayoutParams>
+      <Visible value="false"/>
+      <SFData>
+        <Item type="SF_Float">
+          <Name>animationInterval</Name>
+          <Value value="0.10000000"/>
+        </Item>
+        <Item type="SF_Float">
+          <Name>animationDelay</Name>
+          <Value value="0.05000000"/>
+        </Item>
+        <Item type="SF_Int64">
+          <Name>walletBalance</Name>
+          <Value value="0"/>
+        </Item>
+        <Item type="SF_Int64">
+          <Name>goldBalance</Name>
+          <Value value="0"/>
+        </Item>
+        <Item type="SF_Int64">
+          <Name>roleBalance</Name>
+          <Value value="0"/>
+        </Item>
+        <Item type="SF_Bool">
+          <Name>goldVisibility</Name>
+          <Value value="true"/>
+        </Item>
+        <Item type="SF_Bool">
+          <Name>roleVisibility</Name>
+          <Value value="true"/>
+        </Item>
+      </SFData>
+      <MemberBindings>
+        <Item>
+          <MemberName>walletBalance</MemberName>
+          <Setup>
+            <Path>ScriptDatastoreRoot.HudMoney.cashBalance</Path>
+            <PathType>PATH_ABSOLUTE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>goldBalance</MemberName>
+          <Setup>
+            <Path>ScriptDatastoreRoot.HudMoney.goldBalance</Path>
+            <PathType>PATH_ABSOLUTE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>roleBalance</MemberName>
+          <Setup>
+            <Path>ScriptDatastoreRoot.HudMoney.roleTokenBalance</Path>
+            <PathType>PATH_ABSOLUTE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>goldVisibility</MemberName>
+          <Setup>
+            <Path>ScriptDatastoreRoot.HudMoney.goldVisible</Path>
+            <PathType>PATH_ABSOLUTE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>roleVisibility</MemberName>
+          <Setup>
+            <Path>ScriptDatastoreRoot.HudMoney.roleTokenVisible</Path>
+            <PathType>PATH_ABSOLUTE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+      <BehaviorSet>
+        <Behaviors>
+          <Item type="uiDisplayObjectBehavior">
+            <SymbolName>HUDCash</SymbolName>
+          </Item>
+        </Behaviors>
+      </BehaviorSet>
+    </Item>
+  </Children>
+</UIViewbox>

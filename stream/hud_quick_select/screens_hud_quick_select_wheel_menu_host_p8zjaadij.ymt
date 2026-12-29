@@ -1,0 +1,1430 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIPanel>
+  <Name>PAN_WheelScene</Name>
+  <UseLayoutEngine value="true"/>
+  <LayoutAttachmentOverride>safeframe_hud</LayoutAttachmentOverride>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+    </params>
+  </LayoutParams>
+  <Children>
+    <Item type="UIViewbox">
+      <Name>VB_Wheel</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutAttachmentOverride>safeframe_hud.hud_root.GRD_MultiWheelHost</LayoutAttachmentOverride>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <Style>HUD_MULTIWHEEL_VB_GRID_POSITION</Style>
+      <BehaviorSet>
+        <Behaviors>
+          <Item type="uiFocusableBehavior">
+            <Name>focusable</Name>
+            <DefaultFocus>
+              <Value value="true"/>
+            </DefaultFocus>
+            <SetDefaultFocusOnChildren value="true"/>
+          </Item>
+        </Behaviors>
+      </BehaviorSet>
+      <Children>
+        <Item type="UIPanel">
+          <Name>PAN_ContentHost</Name>
+          <UseLayoutEngine value="true"/>
+          <LayoutParams type="rage__LayoutParamInstanceAsset">
+            <params>
+              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+              <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+            </params>
+          </LayoutParams>
+          <BehaviorSet>
+            <Behaviors>
+              <Item type="uiFocusableBehavior">
+                <Name>focusable</Name>
+                <DefaultFocus>
+                  <Value value="true"/>
+                </DefaultFocus>
+                <SetDefaultFocusOnChildren value="true"/>
+              </Item>
+            </Behaviors>
+          </BehaviorSet>
+          <Children>
+            <Item type="UIStackPanel">
+              <Name>SP_WheelNavHeaderAndHost</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                </params>
+              </LayoutParams>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__StackPanelParams">
+                    <orientation>PANEL_ORIENT_VERTICAL</orientation>
+                    <padding value="25"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+              <BehaviorSet>
+                <Behaviors>
+                  <Item type="uiFocusableBehavior">
+                    <Name>focusable</Name>
+                    <DefaultFocus>
+                      <Value value="true"/>
+                    </DefaultFocus>
+                    <SetDefaultFocusOnChildren value="true"/>
+                  </Item>
+                </Behaviors>
+              </BehaviorSet>
+              <Children>
+                <Item type="UIGrid">
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <SpecializedLayoutParams>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__GridParams">
+                        <columns>
+                          <Item>
+                            <size value="45"/>
+                            <type>SIZING_TYPE_PIXEL</type>
+                          </Item>
+                          <Item>
+                            <type>SIZING_TYPE_AUTO</type>
+                          </Item>
+                          <Item>
+                            <size value="45"/>
+                            <type>SIZING_TYPE_PIXEL</type>
+                          </Item>
+                        </columns>
+                        <rows>
+                          <Item>
+                            <type>SIZING_TYPE_AUTO</type>
+                          </Item>
+                        </rows>
+                      </params>
+                    </Item>
+                  </SpecializedLayoutParams>
+                  <MemberBindings>
+                    <Item>
+                      <MemberName>Visible</MemberName>
+                      <Setup>
+                        <Path>ui_apps.hud_quick_select.compactMenuMode</Path>
+                        <PathType>PATH_ABSOLUTE</PathType>
+                      </Setup>
+                      <Converter type="rage__fwuiBoolValueConversion">
+                        <Invert value="true"/>
+                      </Converter>
+                    </Item>
+                  </MemberBindings>
+                  <Children>
+                    <Item type="UIImage">
+                      <Name>IMG_HeaderBG</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__fwuiStretchParams">
+                            <Stretch>FILL</Stretch>
+                          </params>
+                        </Item>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__GridChildParams">
+                            <row value="0"/>
+                            <column value="0"/>
+                            <columnSpan value="3"/>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <TextureDictionary>hud_quick_select</TextureDictionary>
+                      <Texture>WHEEL_HEADER_BG</Texture>
+                      <Style>HUD_BG</Style>
+                    </Item>
+                    <Item type="UIStackPanel">
+                      <Name>SP_Header</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                          <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__StackPanelParams">
+                            <orientation>PANEL_ORIENT_VERTICAL</orientation>
+                          </params>
+                        </Item>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__GridChildParams">
+                            <row value="0"/>
+                            <column value="1"/>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <Children>
+                        <Item type="UIIcon">
+                          <Name>ICON_WheelNavInput</Name>
+                          <UseLayoutEngine value="true"/>
+                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                            <params>
+                              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                              <topMargin value="7"/>
+                            </params>
+                          </LayoutParams>
+                          <IconToken>INPUT_SELECT_NEXT_WHEEL</IconToken>
+                          <MaxIconHeight value="32"/>
+                          <MemberBindings>
+                            <Item>
+                              <MemberName>Visible</MemberName>
+                              <Setup>
+                                <Path>quick_select.multipleProviders</Path>
+                                <PathType>PATH_ABSOLUTE</PathType>
+                              </Setup>
+                            </Item>
+                          </MemberBindings>
+                          <BehaviorSet>
+                            <Behaviors>
+                              <Item platform="x64|ggp" type="uiQuickSelectPointerStepperInteractionBehavior">
+                                <Input>INPUT_SELECT_NEXT_WHEEL</Input>
+                              </Item>
+                            </Behaviors>
+                          </BehaviorSet>
+                        </Item>
+                        <Item type="UIStackPanel">
+                          <Name>SP_TabHeader</Name>
+                          <UseLayoutEngine value="true"/>
+                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                            <params>
+                              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                            </params>
+                          </LayoutParams>
+                          <SpecializedLayoutParams>
+                            <Item type="rage__SpecializedParamInstanceAsset">
+                              <params type="rage__StackPanelParams">
+                                <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+                                <padding value="2"/>
+                              </params>
+                            </Item>
+                          </SpecializedLayoutParams>
+                          <Instancing>
+                            <Item type="UITemplateInstancingItem">
+                              <Type>wheel_tab</Type>
+                              <Properties>
+                                <Item type="SF_String">
+                                  <Name>label</Name>
+                                  <Value>WEAPONS_BM_WITH_DUAL_WIELD</Value>
+                                </Item>
+                              </Properties>
+                              <Bindings>
+                                <Item>
+                                  <PropertyKey>styleBinding</PropertyKey>
+                                  <MemberName>Style</MemberName>
+                                  <Setup>
+                                    <Path>^.^.^.^.^.PAN_WheelMenuHost.PAN_DualWieldMenu.focusable.HasFocus</Path>
+                                    <PathType>PATH_LOCAL</PathType>
+                                  </Setup>
+                                  <Converter type="rage__fwuiValueConversionFromRegistry">
+                                    <ID>hud/quick_select/wheel_header_tab_focus</ID>
+                                  </Converter>
+                                </Item>
+                              </Bindings>
+                              <Behaviors>
+                                <Item type="uiBindingContextBehavior">
+                                  <Context>
+                                    <Path>
+                                      <pathElements>
+                                        <Item>quick_select</Item>
+                                        <Item>dual_wield</Item>
+                                      </pathElements>
+                                    </Path>
+                                    <PathType>PATH_ABSOLUTE</PathType>
+                                  </Context>
+                                  <Scope>BINDING_CONTEXT_MAIN</Scope>
+                                </Item>
+                              </Behaviors>
+                            </Item>
+                            <Item type="UITemplateInstancingItem">
+                              <Type>wheel_tab</Type>
+                              <Properties>
+                                <Item type="SF_String">
+                                  <Name>label</Name>
+                                  <Value>WEAPONS_BM</Value>
+                                </Item>
+                              </Properties>
+                              <Behaviors>
+                                <Item type="uiBindingContextBehavior">
+                                  <Context>
+                                    <Path>
+                                      <pathElements>
+                                        <Item>quick_select</Item>
+                                        <Item>single_wield</Item>
+                                      </pathElements>
+                                    </Path>
+                                    <PathType>PATH_ABSOLUTE</PathType>
+                                  </Context>
+                                  <Scope>BINDING_CONTEXT_MAIN</Scope>
+                                </Item>
+                              </Behaviors>
+                              <Bindings>
+                                <Item>
+                                  <PropertyKey>styleBinding</PropertyKey>
+                                  <MemberName>Style</MemberName>
+                                  <Setup>
+                                    <Path>^.^.^.^.^.PAN_WheelMenuHost.PAN_SingleWieldMenu.focusable.HasFocus</Path>
+                                    <PathType>PATH_LOCAL</PathType>
+                                  </Setup>
+                                  <Converter type="rage__fwuiValueConversionFromRegistry">
+                                    <ID>hud/quick_select/wheel_header_tab_focus</ID>
+                                  </Converter>
+                                </Item>
+                              </Bindings>
+                            </Item>
+                            <Item type="UITemplateInstancingItem">
+                              <Type>wheel_tab</Type>
+                              <Properties>
+                                <Item type="SF_String">
+                                  <Name>label</Name>
+                                  <Value>ITEMS</Value>
+                                </Item>
+                              </Properties>
+                              <Behaviors>
+                                <Item type="uiBindingContextBehavior">
+                                  <Context>
+                                    <Path>
+                                      <pathElements>
+                                        <Item>quick_select</Item>
+                                        <Item>satchel_player_items</Item>
+                                      </pathElements>
+                                    </Path>
+                                    <PathType>PATH_ABSOLUTE</PathType>
+                                  </Context>
+                                  <Scope>BINDING_CONTEXT_MAIN</Scope>
+                                </Item>
+                              </Behaviors>
+                              <Bindings>
+                                <Item>
+                                  <PropertyKey>styleBinding</PropertyKey>
+                                  <MemberName>Style</MemberName>
+                                  <Setup>
+                                    <Path>^.^.^.^.^.PAN_WheelMenuHost.PAN_SatchelItemMenu.focusable.HasFocus</Path>
+                                    <PathType>PATH_LOCAL</PathType>
+                                  </Setup>
+                                  <Converter type="rage__fwuiValueConversionFromRegistry">
+                                    <ID>hud/quick_select/wheel_header_tab_focus</ID>
+                                  </Converter>
+                                </Item>
+                              </Bindings>
+                            </Item>
+                            <Item type="UITemplateInstancingItem">
+                              <Type>wheel_tab</Type>
+                              <Properties>
+                                <Item type="SF_String">
+                                  <Name>label</Name>
+                                  <Value>SATCHEL_HORSE_ITEMS</Value>
+                                </Item>
+                              </Properties>
+                              <Behaviors>
+                                <Item type="uiBindingContextBehavior">
+                                  <Context>
+                                    <Path>
+                                      <pathElements>
+                                        <Item>quick_select</Item>
+                                        <Item>satchel_horse_items</Item>
+                                      </pathElements>
+                                    </Path>
+                                    <PathType>PATH_ABSOLUTE</PathType>
+                                  </Context>
+                                  <Scope>BINDING_CONTEXT_MAIN</Scope>
+                                </Item>
+                              </Behaviors>
+                              <Bindings>
+                                <Item>
+                                  <PropertyKey>styleBinding</PropertyKey>
+                                  <MemberName>Style</MemberName>
+                                  <Setup>
+                                    <Path>^.^.^.^.^.PAN_WheelMenuHost.PAN_SatchelHorseItemMenu.focusable.HasFocus</Path>
+                                    <PathType>PATH_LOCAL</PathType>
+                                  </Setup>
+                                  <Converter type="rage__fwuiValueConversionFromRegistry">
+                                    <ID>hud/quick_select/wheel_header_tab_focus</ID>
+                                  </Converter>
+                                </Item>
+                              </Bindings>
+                            </Item>
+                            <Item type="UITemplateInstancingItem">
+                              <Type>wheel_tab</Type>
+                              <Properties>
+                                <Item type="SF_String">
+                                  <Name>label</Name>
+                                  <Value>FISHING</Value>
+                                </Item>
+                              </Properties>
+                              <Behaviors>
+                                <Item type="uiBindingContextBehavior">
+                                  <Context>
+                                    <Path>
+                                      <pathElements>
+                                        <Item>quick_select</Item>
+                                        <Item>fishing_items</Item>
+                                      </pathElements>
+                                    </Path>
+                                    <PathType>PATH_ABSOLUTE</PathType>
+                                  </Context>
+                                  <Scope>BINDING_CONTEXT_MAIN</Scope>
+                                </Item>
+                              </Behaviors>
+                              <Bindings>
+                                <Item>
+                                  <PropertyKey>styleBinding</PropertyKey>
+                                  <MemberName>Style</MemberName>
+                                  <Setup>
+                                    <Path>^.^.^.^.^.PAN_WheelMenuHost.PAN_FishingMenu.focusable.HasFocus</Path>
+                                    <PathType>PATH_LOCAL</PathType>
+                                  </Setup>
+                                  <Converter type="rage__fwuiValueConversionFromRegistry">
+                                    <ID>hud/quick_select/wheel_header_tab_focus</ID>
+                                  </Converter>
+                                </Item>
+                              </Bindings>
+                            </Item>
+                          </Instancing>
+                        </Item>
+                      </Children>
+                    </Item>
+                  </Children>
+                </Item>
+                <Item type="UIPanel">
+                  <Name>PAN_WheelMenuHost</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                      <width value="688"/>
+                      <height value="688"/>
+                    </params>
+                  </LayoutParams>
+                  <BehaviorSet>
+                    <Behaviors>
+                      <Item type="uiBehaviorDataBindingBehavior"/>
+                      <Item type="uiQuickSelectPreferredSlotFocuserBehavior"/>
+                      <Item type="uiLinearNavigationBehavior">
+                        <Name>focusable</Name>
+                        <InputStyle>INPUT_NAV_STYLE_PAGE_PRIMARY</InputStyle>
+                        <AutoFocusOnChildFocusLost value="true"/>
+                        <SetDefaultFocusOnChildren value="true"/>
+                      </Item>
+                    </Behaviors>
+                  </BehaviorSet>
+                  <Instancing>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>dual_wield_weapon_wheel</Type>
+                      <Behaviors>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>dual_wield</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_MAIN</Scope>
+                        </Item>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>dual_wield</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_CHILD_CREATION</Scope>
+                        </Item>
+                      </Behaviors>
+                    </Item>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>single_wield_weapon_wheel</Type>
+                      <Behaviors>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>single_wield</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_MAIN</Scope>
+                        </Item>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>single_wield</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_CHILD_CREATION</Scope>
+                        </Item>
+                      </Behaviors>
+                    </Item>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>satchel_player_item_wheel</Type>
+                      <Behaviors>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>satchel_player_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_MAIN</Scope>
+                        </Item>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>satchel_player_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_CHILD_CREATION</Scope>
+                        </Item>
+                      </Behaviors>
+                    </Item>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>satchel_horse_item_wheel</Type>
+                      <Behaviors>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>satchel_horse_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_MAIN</Scope>
+                        </Item>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>satchel_horse_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_CHILD_CREATION</Scope>
+                        </Item>
+                      </Behaviors>
+                    </Item>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>fishing_wheel</Type>
+                      <Behaviors>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>fishing_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_MAIN</Scope>
+                        </Item>
+                        <Item type="uiBindingContextBehavior">
+                          <Context>
+                            <Path>
+                              <pathElements>
+                                <Item>quick_select</Item>
+                                <Item>fishing_items</Item>
+                              </pathElements>
+                            </Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Context>
+                          <Scope>BINDING_CONTEXT_CHILD_CREATION</Scope>
+                        </Item>
+                      </Behaviors>
+                    </Item>
+                  </Instancing>
+                </Item>
+              </Children>
+            </Item>
+          </Children>
+        </Item>
+      </Children>
+    </Item>
+    <Item type="UIViewbox">
+      <Name>VB_TopLeft</Name>
+      <LayoutAttachmentOverride>safeframe_hud.hud_root.GRD_MultiWheelHost</LayoutAttachmentOverride>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <rowSpan value="2"/>
+            <columnSpan value="2"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <Children>
+        <Item type="UIPanel">
+          <Name>PAN_TopLeft</Name>
+          <UseLayoutEngine value="true"/>
+          <LayoutParams type="rage__LayoutParamInstanceAsset">
+            <params>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <height value="280"/>
+            </params>
+          </LayoutParams>
+          <Children>
+            <Item type="UIPanel">
+              <Name>PAN_MpRankBarHudVis</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <topMargin value="12"/>
+                </params>
+              </LayoutParams>
+              <BehaviorSet>
+                <Behaviors>
+                  <Item type="uiBehaviorHudVisibility">
+                    <SlotType>HUD_VISIBILITY_SLOT_MP_HUD_PLAYER_RANK</SlotType>
+                  </Item>
+                </Behaviors>
+              </BehaviorSet>
+              <Children>
+                <Item type="UIPanel">
+                  <Name>PAN_MpRankBarContent</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <Visible value="false"/>
+                  <MemberBindings>
+                    <Item>
+                      <MemberName>Visible</MemberName>
+                      <Setup>
+                        <Path>ScriptDatastoreRoot.mp_rank_bar.xp_bar_maximum</Path>
+                        <PathType>PATH_ABSOLUTE</PathType>
+                      </Setup>
+                      <Converter type="rage__fwuiBoolValueConversion">
+                        <TargetValue type="rage__fwuiValueInt">
+                          <value value="0"/>
+                        </TargetValue>
+                        <Operator>GREATER</Operator>
+                      </Converter>
+                    </Item>
+                  </MemberBindings>
+                  <Children>
+                    <Item type="UIPanel">
+                      <Name>PAN_MpRankBar</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                          <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                          <width value="465"/>
+                          <height value="108"/>
+                        </params>
+                      </LayoutParams>
+                      <Children>
+                        <Item type="UIImage">
+                          <Name>IMG_Background</Name>
+                          <UseLayoutEngine value="true"/>
+                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                            <params>
+                              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                              <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                            </params>
+                          </LayoutParams>
+                          <SpecializedLayoutParams>
+                            <Item type="rage__SpecializedParamInstanceAsset">
+                              <params type="rage__fwuiStretchParams">
+                                <Stretch>FILL</Stretch>
+                              </params>
+                            </Item>
+                          </SpecializedLayoutParams>
+                          <Texture>toast_wipe_8</Texture>
+                          <TextureDictionary>HUDManager</TextureDictionary>
+                          <Style>HUD_BG</Style>
+                          <Alpha value="100"/>
+                        </Item>
+                        <Item type="UIStackPanel">
+                          <Name>SP_RankBar</Name>
+                          <UseLayoutEngine value="true"/>
+                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                            <params>
+                              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                              <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                              <leftMargin value="16"/>
+                              <rightMargin value="30"/>
+                            </params>
+                          </LayoutParams>
+                          <SpecializedLayoutParams>
+                            <Item type="rage__SpecializedParamInstanceAsset">
+                              <params type="rage__StackPanelParams">
+                                <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+                              </params>
+                            </Item>
+                          </SpecializedLayoutParams>
+                          <Children>
+                            <Item type="UIPanel">
+                              <Name>PAN_RankShield</Name>
+                              <UseLayoutEngine value="true"/>
+                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                <params>
+                                  <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+                                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                                  <width value="80"/>
+                                  <height value="80"/>
+                                  <rightMargin value="8"/>
+                                </params>
+                              </LayoutParams>
+                              <Children>
+                                <Item type="UIImage">
+                                  <Name>IMG_Shield</Name>
+                                  <UseLayoutEngine value="true"/>
+                                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                    <params>
+                                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                    </params>
+                                  </LayoutParams>
+                                  <SpecializedLayoutParams>
+                                    <Item type="rage__SpecializedParamInstanceAsset">
+                                      <params type="rage__fwuiStretchParams">
+                                        <Stretch>FILL</Stretch>
+                                      </params>
+                                    </Item>
+                                  </SpecializedLayoutParams>
+                                  <TextureDictionary>toasts_mp_generic</TextureDictionary>
+                                  <Texture>MP_RANK_TOAST</Texture>
+                                  <MemberBindings>
+                                    <Item>
+                                      <MemberName>Alpha</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.rankShieldCustom</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                      <Converter type="rage__fwuiIntFloatDictionaryConversion">
+                                        <ApplyDefault value="true"/>
+                                        <Default value="100"/>
+                                        <Dictionary>
+                                          <Item key="0" value="100"/>
+                                          <Item key="1" value="0"/>
+                                        </Dictionary>
+                                      </Converter>
+                                    </Item>
+                                  </MemberBindings>
+                                </Item>
+                                <Item type="UIImage">
+                                  <Name>IMG_ShieldCustom</Name>
+                                  <UseLayoutEngine value="true"/>
+                                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                    <params>
+                                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                    </params>
+                                  </LayoutParams>
+                                  <SpecializedLayoutParams>
+                                    <Item type="rage__SpecializedParamInstanceAsset">
+                                      <params type="rage__fwuiStretchParams">
+                                        <Stretch>FILL</Stretch>
+                                      </params>
+                                    </Item>
+                                  </SpecializedLayoutParams>
+                                  <TextureDictionary>toasts_mp_generic</TextureDictionary>
+                                  <Texture>MP_RANK_TOAST</Texture>
+                                  <Visible value="false"/>
+                                  <MemberBindings>
+                                    <Item>
+                                      <MemberName>Visible</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.rankShieldCustom</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                    <Item>
+                                      <MemberName>TextureDictionary</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.rankShieldTxd</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                    <Item>
+                                      <MemberName>Texture</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.rankShieldTexture</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                  </MemberBindings>
+                                </Item>
+                                <Item type="UIText">
+                                  <Name>TXT_Rank</Name>
+                                  <UseLayoutEngine value="true"/>
+                                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                    <params>
+                                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                                      <leftMargin value="16"/>
+                                      <rightMargin value="16"/>
+                                      <height value="72"/>
+                                    </params>
+                                  </LayoutParams>
+                                  <Style>HUD_TOAST_RANK</Style>
+                                  <MemberBindings>
+                                    <Item>
+                                      <MemberName>RawText</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.mp_rank_bar.rank_text</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                  </MemberBindings>
+                                </Item>
+                              </Children>
+                            </Item>
+                            <Item type="UIStackPanel">
+                              <Name>SP_TextStack</Name>
+                              <UseLayoutEngine value="true"/>
+                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                <params>
+                                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                  <width value="308"/>
+                                </params>
+                              </LayoutParams>
+                              <SpecializedLayoutParams>
+                                <Item type="rage__SpecializedParamInstanceAsset">
+                                  <params type="rage__StackPanelParams">
+                                    <orientation>PANEL_ORIENT_VERTICAL</orientation>
+                                    <padding value="8"/>
+                                  </params>
+                                </Item>
+                              </SpecializedLayoutParams>
+                              <Children>
+                                <Item type="UIText">
+                                  <Name>TXT_Header</Name>
+                                  <UseLayoutEngine value="true"/>
+                                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                    <params>
+                                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                    </params>
+                                  </LayoutParams>
+                                  <HAlign>LEFT</HAlign>
+                                  <VAlign>CENTER</VAlign>
+                                  <ParagraphStyle>SINGLELINE</ParagraphStyle>
+                                  <Style>HEADER_SUB</Style>
+                                  <IsRichText value="true"/>
+                                  <MemberBindings>
+                                    <Item>
+                                      <MemberName>RawText</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.mp_rank_bar.rank_header_text</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                    <Item>
+                                      <MemberName>Alpha</MemberName>
+                                      <Setup>
+                                        <Path>ScriptDatastoreRoot.mp_rank_bar.rank_header_text_alpha</Path>
+                                        <PathType>PATH_ABSOLUTE</PathType>
+                                      </Setup>
+                                    </Item>
+                                  </MemberBindings>
+                                </Item>
+                                <Item type="UIPanel">
+                                  <Name>PAN_XpSlot</Name>
+                                  <UseLayoutEngine value="true"/>
+                                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                    <params>
+                                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                    </params>
+                                  </LayoutParams>
+                                  <Children>
+                                    <Item type="UIPanel">
+                                      <Name>PAN_XpBar</Name>
+                                      <UseLayoutEngine value="true"/>
+                                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                        <params>
+                                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                        </params>
+                                      </LayoutParams>
+                                      <BehaviorSet>
+                                        <Behaviors>
+                                          <Item type="uiDisplayObjectBehavior">
+                                            <SymbolName>fcContainer</SymbolName>
+                                          </Item>
+                                        </Behaviors>
+                                      </BehaviorSet>
+                                      <MemberBindings>
+                                        <Item>
+                                          <MemberName>Alpha</MemberName>
+                                          <Setup>
+                                            <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.xpBarMode</Path>
+                                            <PathType>PATH_ABSOLUTE</PathType>
+                                          </Setup>
+                                          <Converter type="rage__fwuiIntFloatDictionaryConversion">
+                                            <ApplyDefault value="true"/>
+                                            <Default value="100"/>
+                                            <Dictionary>
+                                              <Item key="1" value="0"/>
+                                            </Dictionary>
+                                          </Converter>
+                                        </Item>
+                                      </MemberBindings>
+                                      <Children>
+                                        <Item type="UIPanel">
+                                          <Name>PAN_ProgressBarContainer</Name>
+                                          <UseLayoutEngine value="true"/>
+                                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                            <params>
+                                              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                              <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                            </params>
+                                          </LayoutParams>
+                                          <Children>
+                                            <Item type="UIImage">
+                                              <Name>IMG_ProgressTrack</Name>
+                                              <UseLayoutEngine value="true"/>
+                                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                                <params>
+                                                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                                                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                                </params>
+                                              </LayoutParams>
+                                              <SpecializedLayoutParams>
+                                                <Item type="rage__SpecializedParamInstanceAsset">
+                                                  <params type="rage__fwuiStretchParams">
+                                                    <Stretch>FILL</Stretch>
+                                                  </params>
+                                                </Item>
+                                              </SpecializedLayoutParams>
+                                              <Color>COLOR_MENU_BAR_TRACK</Color>
+                                              <TextureDictionary>generic_textures</TextureDictionary>
+                                              <Texture>MENU_BAR</Texture>
+                                            </Item>
+                                            <Item type="UISegmentedMeter">
+                                              <Name>MET_TrackMask</Name>
+                                              <UseLayoutEngine value="true"/>
+                                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                                <params>
+                                                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                                                  <height value="12"/>
+                                                </params>
+                                              </LayoutParams>
+                                              <Value value="1.00000000"/>
+                                              <SegmentCount value="4"/>
+                                              <GapSize value="4"/>
+                                              <EnableTrack value="false"/>
+                                              <BehaviorSet>
+                                                <Behaviors>
+                                                  <Item type="uiMaskBehavior">
+                                                    <Context>
+                                                      <Path>^.IMG_ProgressTrack</Path>
+                                                      <PathType>PATH_LOCAL</PathType>
+                                                    </Context>
+                                                  </Item>
+                                                </Behaviors>
+                                              </BehaviorSet>
+                                            </Item>
+                                            <Item type="UIImage">
+                                              <Name>IMG_ProgressFill</Name>
+                                              <UseLayoutEngine value="true"/>
+                                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                                <params>
+                                                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                                                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                                </params>
+                                              </LayoutParams>
+                                              <SpecializedLayoutParams>
+                                                <Item type="rage__SpecializedParamInstanceAsset">
+                                                  <params type="rage__fwuiStretchParams">
+                                                    <Stretch>FILL</Stretch>
+                                                  </params>
+                                                </Item>
+                                              </SpecializedLayoutParams>
+                                              <Color>COLOR_MENU_BAR</Color>
+                                              <TextureDictionary>generic_textures</TextureDictionary>
+                                              <Texture>MENU_BAR</Texture>
+                                            </Item>
+                                            <Item type="UISegmentedMeter">
+                                              <Name>MET_Meter</Name>
+                                              <MemberBindings>
+                                                <Item>
+                                                  <MemberName>Minimum</MemberName>
+                                                  <Setup>
+                                                    <Path>ScriptDatastoreRoot.mp_rank_bar.xp_bar_minimum</Path>
+                                                    <PathType>PATH_ABSOLUTE</PathType>
+                                                  </Setup>
+                                                </Item>
+                                                <Item>
+                                                  <MemberName>Maximum</MemberName>
+                                                  <Setup>
+                                                    <Path>ScriptDatastoreRoot.mp_rank_bar.xp_bar_maximum</Path>
+                                                    <PathType>PATH_ABSOLUTE</PathType>
+                                                  </Setup>
+                                                </Item>
+                                                <Item>
+                                                  <MemberName>Value</MemberName>
+                                                  <Setup>
+                                                    <Path>ScriptDatastoreRoot.mp_rank_bar.xp_bar_value</Path>
+                                                    <PathType>PATH_ABSOLUTE</PathType>
+                                                  </Setup>
+                                                </Item>
+                                              </MemberBindings>
+                                              <UseLayoutEngine value="true"/>
+                                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                                <params>
+                                                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                                                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                                                  <height value="12"/>
+                                                </params>
+                                              </LayoutParams>
+                                              <SegmentCount value="4"/>
+                                              <GapSize value="4"/>
+                                              <EnableTrack value="false"/>
+                                              <BehaviorSet>
+                                                <Behaviors>
+                                                  <Item type="uiMaskBehavior">
+                                                    <Context>
+                                                      <Path>^.IMG_ProgressFill</Path>
+                                                      <PathType>PATH_LOCAL</PathType>
+                                                    </Context>
+                                                  </Item>
+                                                </Behaviors>
+                                              </BehaviorSet>
+                                            </Item>
+                                          </Children>
+                                        </Item>
+                                      </Children>
+                                    </Item>
+                                    <Item type="UIPanel">
+                                      <Name>PAN_XpText</Name>
+                                      <UseLayoutEngine value="true"/>
+                                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                        <params>
+                                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                          <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                        </params>
+                                      </LayoutParams>
+                                      <Visible value="false"/>
+                                      <MemberBindings>
+                                        <Item>
+                                          <MemberName>Visible</MemberName>
+                                          <Setup>
+                                            <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.xpBarMode</Path>
+                                            <PathType>PATH_ABSOLUTE</PathType>
+                                          </Setup>
+                                          <Converter type="rage__fwuiBoolValueConversion">
+                                            <TargetValue type="rage__fwuiValueInt">
+                                              <value value="1"/>
+                                            </TargetValue>
+                                            <Operator>EQUAL</Operator>
+                                          </Converter>
+                                        </Item>
+                                      </MemberBindings>
+                                      <Children>
+                                        <Item type="UIText">
+                                          <Name>TXT_XpText</Name>
+                                          <UseLayoutEngine value="true"/>
+                                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                            <params>
+                                              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                                              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                              <topMargin value="-10"/>
+                                              <maxHeight value="72"/>
+                                            </params>
+                                          </LayoutParams>
+                                          <HAlign>LEFT</HAlign>
+                                          <VAlign>TOP</VAlign>
+                                          <ParagraphStyle>MULTILINE</ParagraphStyle>
+                                          <AutoSize>SHRINK_TO_FIT_TEXTFIELD</AutoSize>
+                                          <Style>BODY</Style>
+                                          <IsRichText value="true"/>
+                                          <MemberBindings>
+                                            <Item>
+                                              <MemberName>Text</MemberName>
+                                              <Setup>
+                                                <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.xpTextLabel</Path>
+                                                <PathType>PATH_ABSOLUTE</PathType>
+                                              </Setup>
+                                            </Item>
+                                            <Item>
+                                              <MemberName>RawText</MemberName>
+                                              <Setup>
+                                                <Path>ScriptDatastoreRoot.HudQuickSelect.RankBar.xpTextRaw</Path>
+                                                <PathType>PATH_ABSOLUTE</PathType>
+                                              </Setup>
+                                            </Item>
+                                          </MemberBindings>
+                                        </Item>
+                                      </Children>
+                                    </Item>
+                                  </Children>
+                                </Item>
+                              </Children>
+                            </Item>
+                          </Children>
+                        </Item>
+                      </Children>
+                    </Item>
+                  </Children>
+                </Item>
+              </Children>
+            </Item>
+          </Children>
+        </Item>
+      </Children>
+    </Item>
+    <Item type="UIViewbox">
+      <Name>VB_TopRight</Name>
+      <LayoutAttachmentOverride>safeframe_hud.hud_root.GRD_MultiWheelHost</LayoutAttachmentOverride>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <column value="1"/>
+            <rowSpan value="2"/>
+            <columnSpan value="2"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <Children>
+        <Item type="UIPanel">
+          <Name>PAN_TopRight</Name>
+          <UseLayoutEngine value="true"/>
+          <LayoutParams type="rage__LayoutParamInstanceAsset">
+            <params>
+              <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <height value="280"/>
+            </params>
+          </LayoutParams>
+          <Children>
+            <Item type="UIPanel">
+              <Name>PAN_AbilityCards</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <width value="456"/>
+                  <height value="191"/>
+                  <topMargin value="12"/>
+                  <rightMargin value="12"/>
+                  <leftMargin value="12"/>
+                  <bottomMargin value="12"/>
+                </params>
+              </LayoutParams>
+              <BehaviorSet>
+                <Behaviors>
+                  <Item type="uiBehaviorHudVisibility">
+                    <SlotType>HUD_VISIBILITY_SLOT_MP_HUD_ABILITY_CARDS</SlotType>
+                  </Item>
+                  <Item type="uiDisplayObjectBehavior">
+                    <SymbolName>fcContainer</SymbolName>
+                  </Item>
+                </Behaviors>
+              </BehaviorSet>
+              <MemberBindings>
+                <Item>
+                  <MemberName>Alpha</MemberName>
+                  <Setup>
+                    <Path>ScriptDatastoreRoot.ability_card_data.isEnabled</Path>
+                  </Setup>
+                  <Converter type="rage__fwuiIntFloatDictionaryConversion">
+                    <Default value="1"/>
+                    <Dictionary>
+                      <Item key="0" value="40"/>
+                      <Item key="1" value="100"/>
+                    </Dictionary>
+                  </Converter>
+                </Item>
+              </MemberBindings>
+              <Children>
+                <Item type="UIPanel">
+                  <Name>PAN_AbilityCardsContent</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <Visible value="false"/>
+                  <MemberBindings>
+                    <Item>
+                      <MemberName>Visible</MemberName>
+                      <Setup>
+                        <Path>ScriptDatastoreRoot.ability_card_data.ability_card_loadout_collection.Size</Path>
+                        <PathType>PATH_ABSOLUTE</PathType>
+                      </Setup>
+                      <Converter type="rage__fwuiBoolValueConversion">
+                        <TargetValue type="rage__fwuiValueSize">
+                          <value value="0"/>
+                        </TargetValue>
+                        <Operator>GREATER</Operator>
+                      </Converter>
+                    </Item>
+                  </MemberBindings>
+                  <Children>
+                    <Item type="UIImage">
+                      <Name>IMG_PanelBG</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__fwuiStretchParams">
+                            <Stretch>FILL</Stretch>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <TextureDictionary>generic_textures</TextureDictionary>
+                      <Texture>HUD_MENU_5A</Texture>
+                      <Style>HUD_BG</Style>
+                    </Item>
+                    <Item type="UIStackPanel">
+                      <Name>STACK_AbilityCards</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__StackPanelParams">
+                            <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+                            <padding value="8"/>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <BehaviorSet>
+                        <Behaviors>
+                          <Item type="uiBehaviorDataBindingBehavior"/>
+                          <Item type="uiDynamicItemCreationBehavior">
+                            <Name>creator</Name>
+                            <ItemCreator>
+                              <TypeConverter>
+                                <Dictionary>
+                                  <Item key="ability_loadout_card_focusable">ability_loadout_card_focusable_small</Item>
+                                </Dictionary>
+                              </TypeConverter>
+                            </ItemCreator>
+                            <BindingContext type="rage__fwuiHashPathContext">
+                              <Path>ScriptDatastoreRoot.ability_card_data.ability_card_loadout_collection</Path>
+                              <PathType>PATH_ABSOLUTE</PathType>
+                            </BindingContext>
+                          </Item>
+                        </Behaviors>
+                      </BehaviorSet>
+                    </Item>
+                  </Children>
+                </Item>
+              </Children>
+            </Item>
+            <Item type="UIPanel">
+              <Name>PAN_HorseInfoHost</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <width value="456"/>
+                  <height value="196"/>
+                  <topMargin value="12"/>
+                  <rightMargin value="12"/>
+                </params>
+              </LayoutParams>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <column value="2"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+              <BehaviorSet>
+                <Behaviors>
+                  <Item type="uiBehaviorHudVisibility">
+                    <SlotType>HUD_VISIBILITY_SLOT_QUICK_SELECT_HORSE_INFO</SlotType>
+                  </Item>
+                </Behaviors>
+              </BehaviorSet>
+              <Children>
+                <Item type="UIPanel">
+                  <Name>PAN_HorseInfoContent</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <Visible value="false"/>
+                  <MemberBindings>
+                    <Item>
+                      <MemberName>Visible</MemberName>
+                      <Setup>
+                        <Path>ScriptDatastoreRoot.quick_select.target_horse_info.visible</Path>
+                        <PathType>PATH_ABSOLUTE</PathType>
+                      </Setup>
+                    </Item>
+                  </MemberBindings>
+                  <Instancing>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>horse_info</Type>
+                    </Item>
+                  </Instancing>
+                </Item>
+              </Children>
+            </Item>
+          </Children>
+        </Item>
+      </Children>
+    </Item>
+  </Children>
+</UIPanel>

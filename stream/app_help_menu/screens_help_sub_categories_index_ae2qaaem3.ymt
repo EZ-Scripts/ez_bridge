@@ -1,0 +1,641 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIPanel xmlns:xi="http://www.w3.org/2001/XInclude">
+  <Name>SUB_CATEGORIES_INDEX</Name>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+    </params>
+  </LayoutParams>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiDisplayObjectBehavior">
+        <SymbolName>fcContainer</SymbolName>
+      </Item>
+      <Item type="uiScreenBehavior">
+        <Screen>
+          <ID>pause_help_subcat_select</ID>
+        </Screen>
+      </Item>
+      <Item type="uiScreenHotkeyBehavior">
+        <Name>BackButton</Name>
+        <FlowOp>
+          <Link>back</Link>
+        </FlowOp>
+        <ScriptEventOp>
+          <EventChannel>SCRIPT_HELP</EventChannel>
+        </ScriptEventOp>
+        <Message>fwuiInputMessageBack</Message>
+        <HintText>IB_BACK</HintText>
+      </Item>
+      <Item type="uiBehaviorDataBindingBehavior">
+        <MemberBindingLinks>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.HintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.label</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.RawHintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.labelRaw</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.HintVisible</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.visible</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.StartEnabled</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.enabled</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.FlowOp.Link</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.link</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>BackButton.ScriptEventOp.HashParameter</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Prompts.Back.event</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+        </MemberBindingLinks>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+  <Children>
+    <Item type="UIImage">
+      <Name>IMGPauseBackground</Name>
+      <TextureDictionary>pm_background</TextureDictionary>
+      <Texture>PAUSE_BACKGROUND</Texture>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+    <Item type="UIPanel">
+      <Name>PANSubCategoriesIndex</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutAttachmentOverride>safeframe_ui_main_screen</LayoutAttachmentOverride>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <Children>
+        <Item type="UIGrid">
+          <Name>GRD_SubCatHorizontalGrid</Name>
+          <UseLayoutEngine value="true"/>
+          <Style>PAUSE_METRO_PRIMARY_GRID</Style>
+          <Children>
+            <Item type="UIViewbox">
+              <Name>SVBTooltip</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                </params>
+              </LayoutParams>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__ViewboxParams">
+                    <stretchDirection>STRETCH_DIRECTION_BOTH</stretchDirection>
+                    <stretchType>STRETCH_TYPE_UNIFORM</stretchType>
+                  </params>
+                </Item>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <row value="4"/>
+                    <column value="0"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+              <Children>
+                <Item type="UIStackPanel">
+                  <Name>SPToolTip</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                      <topMargin value="4"/>
+                    </params>
+                  </LayoutParams>
+                  <SpecializedLayoutParams>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__StackPanelParams">
+                        <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+                      </params>
+                    </Item>
+                  </SpecializedLayoutParams>
+                  <Children>
+                    <Item type="UIImage">
+                      <Name>IMGTooltipLock</Name>
+                      <TextureDictionary>generic_textures</TextureDictionary>
+                      <Texture>LOCK</Texture>
+                      <Visible value="false"/>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                          <width value="24"/>
+                          <height value="24"/>
+                          <rightMargin value="3"/>
+                          <leftMargin value="3"/>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__fwuiStretchParams">
+                            <Stretch>FILL</Stretch>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <MemberBindings>
+                        <Item>
+                          <MemberName>Visible</MemberName>
+                          <Setup>
+                            <Path>ScriptDatastoreRoot.AppHelpMenu.Tooltip.locked</Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Setup>
+                        </Item>
+                      </MemberBindings>
+                    </Item>
+                    <Item type="UIText">
+                      <Name>TXTTooltip</Name>
+                      <Style>PAUSE_TIP_TEXT</Style>
+                      <IsRichText value="true"/>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                          <height value="54"/>
+                        </params>
+                      </LayoutParams>
+                      <MemberBindings>
+                        <Item>
+                          <MemberName>Text</MemberName>
+                          <Setup>
+                            <Path>ScriptDatastoreRoot.AppHelpMenu.Tooltip.label</Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Setup>
+                        </Item>
+                        <Item>
+                          <MemberName>RawText</MemberName>
+                          <Setup>
+                            <Path>ScriptDatastoreRoot.AppHelpMenu.Tooltip.labelRaw</Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Setup>
+                        </Item>
+                      </MemberBindings>
+                    </Item>
+                  </Children>
+                </Item>
+              </Children>
+            </Item>
+            <Item type="UIGrid">
+              <Name>GRD_Title</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                </params>
+              </LayoutParams>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridParams">
+                    <columns>
+                      <Item>
+                        <size value="50"/>
+                        <type>SIZING_TYPE_STAR</type>
+                      </Item>
+                      <Item>
+                        <size value="50"/>
+                        <type>SIZING_TYPE_STAR</type>
+                      </Item>
+                    </columns>
+                    <rows>
+                      <Item>
+                        <size value="1"/>
+                        <type>SIZING_TYPE_STAR</type>
+                      </Item>
+                    </rows>
+                  </params>
+                </Item>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <row value="0"/>
+                    <column value="0"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+              <Children>
+                <Item type="UIViewbox">
+                  <Name>SVB_Title</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <SpecializedLayoutParams>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__ViewboxParams">
+                        <stretchDirection>STRETCH_DIRECTION_BOTH</stretchDirection>
+                        <stretchType>STRETCH_TYPE_UNIFORM</stretchType>
+                      </params>
+                    </Item>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__GridChildParams">
+                        <row value="0"/>
+                        <column value="0"/>
+                      </params>
+                    </Item>
+                  </SpecializedLayoutParams>
+                  <Instancing>
+                    <Item type="UITemplateInstancingItem">
+                      <Type>pause_title</Type>
+                      <Properties>
+                        <Item type="SF_String">
+                          <Name>primaryTitle</Name>
+                          <Value>PM_SCR_HELP</Value>
+                        </Item>
+                        <Item type="SF_Bool">
+                          <Name>dividerVisible</Name>
+                          <Value value="false"/>
+                        </Item>
+                      </Properties>
+                      <Bindings>
+                        <Item>
+                          <PropertyKey>primaryTitle</PropertyKey>
+                          <MemberName>Text</MemberName>
+                          <Setup>
+                            <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.title</Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Setup>
+                        </Item>
+                        <Item>
+                          <PropertyKey>primaryTitle</PropertyKey>
+                          <MemberName>RawText</MemberName>
+                          <Setup>
+                            <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.titleRaw</Path>
+                            <PathType>PATH_ABSOLUTE</PathType>
+                          </Setup>
+                        </Item>
+                      </Bindings>
+                    </Item>
+                  </Instancing>
+                </Item>
+              </Children>
+            </Item>
+            <Item type="UIImage">
+              <Name>IMG_HeaderRule</Name>
+              <TextureDictionary>pausemenu_textures</TextureDictionary>
+              <Texture>DIVIDER_LINE</Texture>
+              <UseLayoutEngine value="true"/>
+              <Style>PAUSE_METRO_DIVIDER</Style>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__fwuiStretchParams">
+                    <Stretch>FILL</Stretch>
+                  </params>
+                </Item>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <row value="1"/>
+                    <column value="0"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+            </Item>
+            <Item type="UIImage">
+              <Name>IMG_FooterRule</Name>
+              <TextureDictionary>pausemenu_textures</TextureDictionary>
+              <Texture>DIVIDER_LINE</Texture>
+              <UseLayoutEngine value="true"/>
+              <Style>PAUSE_METRO_DIVIDER</Style>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__fwuiStretchParams">
+                    <Stretch>FILL</Stretch>
+                  </params>
+                </Item>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <row value="3"/>
+                    <column value="0"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+            </Item>
+            <Item type="UIGrid">
+              <Name>Grid1x2</Name>
+              <UseLayoutEngine value="true"/>
+              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                <params>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                </params>
+              </LayoutParams>
+              <SpecializedLayoutParams>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridParams">
+                    <columns>
+                      <Item>
+                        <size value="25"/>
+                        <type>SIZING_TYPE_STAR</type>
+                      </Item>
+                      <Item>
+                        <type>SIZING_TYPE_AUTO</type>
+                      </Item>
+                    </columns>
+                    <rows>
+                      <Item>
+                        <size value="100"/>
+                        <type>SIZING_TYPE_STAR</type>
+                      </Item>
+                    </rows>
+                  </params>
+                </Item>
+                <Item type="rage__SpecializedParamInstanceAsset">
+                  <params type="rage__GridChildParams">
+                    <row value="2"/>
+                    <column value="0"/>
+                  </params>
+                </Item>
+              </SpecializedLayoutParams>
+              <Children>
+                <Item type="UIGrid">
+                  <Name>GRDHorizontalPad</Name>
+                  <UseLayoutEngine value="true"/>
+                  <LayoutParams type="rage__LayoutParamInstanceAsset">
+                    <params>
+                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                    </params>
+                  </LayoutParams>
+                  <SpecializedLayoutParams>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__GridParams">
+                        <columns>
+                          <Item>
+                            <size value="1"/>
+                            <type>SIZING_TYPE_STAR</type>
+                          </Item>
+                        </columns>
+                        <rows>
+                          <Item>
+                            <size value="1.50000000"/>
+                            <type>SIZING_TYPE_STAR</type>
+                          </Item>
+                          <Item>
+                            <size value="12"/>
+                            <type>SIZING_TYPE_STAR</type>
+                          </Item>
+                          <Item>
+                            <size value="1.50000000"/>
+                            <type>SIZING_TYPE_STAR</type>
+                          </Item>
+                        </rows>
+                      </params>
+                    </Item>
+                    <Item type="rage__SpecializedParamInstanceAsset">
+                      <params type="rage__GridChildParams">
+                        <row value="0"/>
+                        <column value="0"/>
+                      </params>
+                    </Item>
+                  </SpecializedLayoutParams>
+                  <Children>
+                    <Item type="UIViewbox">
+                      <Name>VB_Subcategories</Name>
+                      <UseLayoutEngine value="true"/>
+                      <LayoutParams type="rage__LayoutParamInstanceAsset">
+                        <params>
+                          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                        </params>
+                      </LayoutParams>
+                      <SpecializedLayoutParams>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__ViewboxParams">
+                            <stretchDirection>STRETCH_DIRECTION_BOTH</stretchDirection>
+                            <stretchType>STRETCH_TYPE_UNIFORM</stretchType>
+                          </params>
+                        </Item>
+                        <Item type="rage__SpecializedParamInstanceAsset">
+                          <params type="rage__GridChildParams">
+                            <row value="1"/>
+                            <column value="0"/>
+                          </params>
+                        </Item>
+                      </SpecializedLayoutParams>
+                      <Children>
+                        <Item type="UIScrollViewer">
+                          <Name>SV_HelpSubCategories</Name>
+                          <UseLayoutEngine value="true"/>
+                          <LayoutParams type="rage__LayoutParamInstanceAsset">
+                            <params>
+                              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                              <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                              <maxWidth value="1700"/>
+                            </params>
+                          </LayoutParams>
+                          <SpecializedLayoutParams>
+                            <Item type="rage__SpecializedParamInstanceAsset">
+                              <params type="rage__ScrollViewerParams">
+                                <scrollContents value="true"/>
+                                <scrollHorizontally value="false"/>
+                              </params>
+                            </Item>
+                          </SpecializedLayoutParams>
+                          <MaskObjectPath>
+                            <Path>@.SUB_CATEGORIES_INDEX</Path>
+                            <PathType>PATH_LOCAL</PathType>
+                          </MaskObjectPath>
+                          <EnableMasking value="false"/>
+                          <BehaviorSet>
+                            <Behaviors>
+                              <Item type="uiScreenNavigationBehavior"/>
+                            </Behaviors>
+                          </BehaviorSet>
+                          <Children>
+                            <Item type="UIStackPanel">
+                              <Name>SP_HelpSubCategories</Name>
+                              <UseLayoutEngine value="true"/>
+                              <LayoutParams type="rage__LayoutParamInstanceAsset">
+                                <params>
+                                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                                </params>
+                              </LayoutParams>
+                              <SpecializedLayoutParams>
+                                <Item type="rage__SpecializedParamInstanceAsset">
+                                  <params type="rage__StackPanelParams">
+                                    <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+                                    <padding value="27"/>
+                                  </params>
+                                </Item>
+                              </SpecializedLayoutParams>
+                              <BehaviorSet>
+                                <Behaviors>
+                                  <Item type="uiDisplayObjectBehavior">
+                                    <SymbolName>fcContainer</SymbolName>
+                                  </Item>
+                                  <Item type="uiBehaviorDataBindingBehavior">
+                                    <BindingContextScopes>
+                                      <Item>BINDING_CONTEXT_CHILD_CREATION</Item>
+                                    </BindingContextScopes>
+                                  </Item>
+                                  <Item type="uiDynamicItemCreationBehavior">
+                                    <Name>creator</Name>
+                                    <ItemCreator>
+                                      <TypeConverter>
+                                        <Dictionary>
+                                          <Item key="itemEntry">subcategory_item</Item>
+                                        </Dictionary>
+                                      </TypeConverter>
+                                    </ItemCreator>
+                                    <BindingContext type="rage__fwuiHashPathContext">
+                                      <Path>ScriptDatastoreRoot.AppHelpMenu.Subcategories.Items</Path>
+                                      <PathType>PATH_ABSOLUTE</PathType>
+                                    </BindingContext>
+                                  </Item>
+                                </Behaviors>
+                              </BehaviorSet>
+                            </Item>
+                          </Children>
+                        </Item>
+                      </Children>
+                    </Item>
+                  </Children>
+                </Item>
+              </Children>
+            </Item>
+          </Children>
+        </Item>
+      </Children>
+    </Item>
+    <Item type="UIImage">
+      <Name>IMGGradientLeft</Name>
+      <Color>COLOR_BLACK</Color>
+      <TextureDictionary>pausemenu_textures</TextureDictionary>
+      <Texture>PAUSE_NAV_BG_GRADIENT</Texture>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>NONE</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+    <Item type="UIImage">
+      <Name>IMGGradientRight</Name>
+      <Color>COLOR_BLACK</Color>
+      <FlipHorizontal value="true"/>
+      <TextureDictionary>pausemenu_textures</TextureDictionary>
+      <Texture>PAUSE_NAV_BG_GRADIENT</Texture>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>NONE</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+  </Children>
+</UIPanel>

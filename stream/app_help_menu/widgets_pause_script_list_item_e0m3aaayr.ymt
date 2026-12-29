@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIStackPanel>
+  <Rotation value="-3"/>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+      <height value="50"/>
+      <width value="230"/>
+    </params>
+  </LayoutParams>
+  <SpecializedLayoutParams>
+    <Item type="rage__SpecializedParamInstanceAsset">
+      <params type="rage__StackPanelParams">
+        <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+        <padding value="4"/>
+      </params>
+    </Item>
+  </SpecializedLayoutParams>
+  <MemberBindings>
+    <Item>
+      <MemberName>Enabled</MemberName>
+      <Setup>
+        <Path>locked</Path>
+        <PathType>PATH_RELATIVE</PathType>
+      </Setup>
+      <Converter type="rage__fwuiBoolValueConversion">
+        <Invert value="true"/>
+      </Converter>
+    </Item>
+  </MemberBindings>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiDisplayObjectBehavior">
+        <SymbolName>fcContainer</SymbolName>
+      </Item>
+      <Item type="uiBehaviorDataBindingBehavior">
+        <MemberBindingLinks>
+          <Item>
+            <MemberPath>
+              <Path>ProportionalOffset.HorizontalRatio</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>^.^.RandomOffset.Value</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.HintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.label</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.RawHintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.labelRaw</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.HintVisible</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.visible</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.StartEnabled</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.enabled</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.FlowOp.Link</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.link</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.ScriptEventOp.HashParameter</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.event</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableFlowControl.ScriptEventOp.EventChannel</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.eventChannel</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.HintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.label</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.RawHintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.labelRaw</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.HintVisible</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.visible</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.StartEnabled</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.enabled</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.FlowOp.Link</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.link</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.ScriptEventOp.HashParameter</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.event</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>selectableHoldFlowControl.ScriptEventOp.EventChannel</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.AcceptHold.eventChannel</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+        </MemberBindingLinks>
+      </Item>
+      <Item type="uiScreenFocusableBehavior">
+        <Name>focusable</Name>
+      </Item>
+      <Item type="uiScreenSelectableBehavior">
+        <Name>selectableFlowControl</Name>
+        <FlowOp>
+          <IncludeBindingContext value="true"/>
+        </FlowOp>
+        <ScriptEventOp>
+          <IncludeBindingContext value="true"/>
+        </ScriptEventOp>
+        <Message>fwuiInputMessageAccept</Message>
+        <Flags>OP_TRIGGER_FLAGS_ON_SELECT</Flags>
+        <HintText>IB_SELECT</HintText>
+      </Item>
+      <Item type="uiScreenSelectableBehavior">
+        <Name>selectableHoldFlowControl</Name>
+        <FlowOp>
+          <IncludeBindingContext value="true"/>
+        </FlowOp>
+        <ScriptEventOp>
+          <IncludeBindingContext value="true"/>
+        </ScriptEventOp>
+        <Message>fwuiInputMessageAcceptHold</Message>
+        <HintText>IB_SELECT</HintText>
+        <Flags>OP_TRIGGER_FLAGS_ON_SELECT</Flags>
+        <StartEnabled value="false"/>
+        <HintVisible value="false"/>
+      </Item>
+      <Item type="uiRandomNumberBehavior">
+        <Name>RandomOffset</Name>
+        <Min value="0.00000000"/>
+        <Max value="0.20000000"/>
+      </Item>
+      <Item type="uiProportionalOffsetBehavior">
+        <Name>ProportionalOffset</Name>
+        <Context>
+          <Path>^</Path>
+          <PathType>PATH_LOCAL</PathType>
+        </Context>
+      </Item>
+      <Item type="uiBehaviorStyledStateMultiTarget">
+        <contexts>
+          <Item>
+            <Path>TXTLabel</Path>
+            <PathType>PATH_LOCAL</PathType>
+          </Item>
+          <Item>
+            <Path>IMGLock</Path>
+            <PathType>PATH_LOCAL</PathType>
+          </Item>
+        </contexts>
+        <StyleConversion>
+          <ID>pause/nav_conversion</ID>
+        </StyleConversion>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+  <Children>
+    <Item type="UIImage">
+      <Name>IMGStar</Name>
+      <TextureDictionary>generic_textures</TextureDictionary>
+      <Texture>STAR</Texture>
+      <Style>PAUSE_NAV_TEXT</Style>
+      <Color>COLOR_GOLD</Color>
+      <Visible value="false"/>
+      <MemberBindings>
+        <Item>
+          <MemberName>Visible</MemberName>
+          <Setup>
+            <Path>new</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+          <height value="24"/>
+          <width value="24"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+    <Item type="UIImage">
+      <Name>IMGLock</Name>
+      <TextureDictionary>pausemenu_textures</TextureDictionary>
+      <Texture>LOCK</Texture>
+      <Style>PAUSE_NAV_TEXT</Style>
+      <Visible value="false"/>
+      <MemberBindings>
+        <Item>
+          <MemberName>Visible</MemberName>
+          <Setup>
+            <Path>locked</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+          <height value="24"/>
+          <width value="24"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+    <Item type="UIText">
+      <Name>TXTLabel</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+          <verticalAlignment>VALIGN_TOP</verticalAlignment>
+          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+          <height value="50"/>
+          <width value="230"/>
+        </params>
+      </LayoutParams>
+      <Style>PAUSE_NAV_TEXT</Style>
+      <MemberBindings>
+        <Item>
+          <MemberName>Text</MemberName>
+          <Setup>
+            <Path>label</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>RawText</MemberName>
+          <Setup>
+            <Path>labelRaw</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+      <AutoSize>SHRINK_TO_FIT_TEXTFIELD</AutoSize>
+    </Item>
+  </Children>
+</UIStackPanel>

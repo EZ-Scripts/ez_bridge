@@ -1,0 +1,1117 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<rage__fwuiFlowBlock>
+  <ID>pause_main</ID>
+  <EntryPoints>
+    <Item>
+      <Target>anim_post_fx</Target>
+      <ID>SCRIPT_STORE</ID>
+    </Item>
+    <Item>
+      <Target>anim_post_fx</Target>
+      <ID>SCRIPT_SETTINGS</ID>
+    </Item>
+    <Item>
+      <Target>anim_post_fx</Target>
+      <ID>SCRIPT_HELP</ID>
+    </Item>
+  </EntryPoints>
+  <ExitPoints>
+    <Item>
+      <ID>exit_to_game</ID>
+    </Item>
+  </ExitPoints>
+  <FlowRoot>
+    <ID>anim_post_fx</ID>
+    <State type="StateSetAnimPostFX">
+      <EffectName>PauseMenuIn</EffectName>
+    </State>
+    <LinkMap>
+      <Item key="next">
+        <Target>triple_head_shutters</Target>
+      </Item>
+    </LinkMap>
+    <Children>
+      <Item>
+        <ID>triple_head_shutters</ID>
+        <State type="StateTripleHeadShutters"/>
+        <LinkMap>
+          <Item key="next">
+            <Target>resource_load</Target>
+          </Item>
+        </LinkMap>
+        <Children>
+          <Item>
+            <ID>resource_load</ID>
+            <State type="rage__StateResourceLoader">
+              <Resources>
+                <Item type="uiFeedbackContextStreamingDependencyResource">
+                  <Name>pause_menu_feedback</Name>
+                </Item>
+                <Item type="uiFeedbackContextStreamingDependencyResource">
+                  <Name>pause_menu_config_feedback</Name>
+                </Item>
+                <Item type="rage__fwuiTextureDictionaryDependencyResource">
+                  <Name>pausemenu_index</Name>
+                </Item>
+                <Item type="rage__fwuiTextureDictionaryDependencyResource">
+                  <Name>pausemenu_textures</Name>
+                </Item>
+                <Item type="rage__fwuiTextureDictionaryDependencyResource">
+                  <Name>pm_background</Name>
+                </Item>
+                <Item type="rage__fwuiMapInstanceDependencyResource">
+                  <MapData>World</MapData>
+                  <UseCurrentLocation value="true"/>
+                  <TypeKey>PauseMap</TypeKey>
+                  <InstanceName>PauseMap</InstanceName>
+                  <ShapeType>SHAPE_BOX</ShapeType>
+                  <InitialZoom value="18.00000000"/>
+                  <FullScreen value="true"/>
+                </Item>
+                <Item type="rage__fwuiValueConversionStreamingDependencyResource">
+                  <Name>pause_area</Name>
+                </Item>
+                <Item type="rage__fwuiValueConversionStreamingDependencyResource">
+                  <Name>pause/nav_conversion</Name>
+                </Item>
+                <Item type="rage__fwuiValueConversionStreamingDependencyResource">
+                  <Name>cash_cent_portion</Name>
+                </Item>
+                <Item type="rage__fwuiValueConversionStreamingDependencyResource">
+                  <Name>cash_dollar_portion</Name>
+                </Item>
+                <Item type="rage__fwuiAnimationStreamingDependencyResource">
+                  <Name>pause/pausemenu_enter</Name>
+                </Item>
+                <Item type="rage__fwuiAnimationStreamingDependencyResource">
+                  <Name>pause/pausemenu_exit</Name>
+                </Item>
+                <Item type="rage__fwuiAnimationStreamingDependencyResource">
+                  <Name>simple_fade_in</Name>
+                </Item>
+                <Item type="rage__fwuiAnimationStreamingDependencyResource">
+                  <Name>simple_fade_out</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause_gamesaves_index</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause_gamesaves_mp_index</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause_gamesaves_mp_index_standalone</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause/script_main</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause/main_simple</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause/indices/root_index</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>pause/map/map_main</Name>
+                </Item>
+                <Item type="UIObjectSceneStreamingDependencyResource">
+                  <Name>settings/screens/settings_app_host</Name>
+                </Item>
+                <Item type="UITemplateStreamingDependencyResource">
+                  <Name>pause/script_list_item</Name>
+                  <Template>
+                    <Id>pause_list_item</Id>
+                    <PropertyKeys>
+                      <Item key="ImageBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>IMGLock</Path>
+                        </Target>
+                      </Item>
+                      <Item key="NotificationBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>IMGStar</Path>
+                        </Target>
+                      </Item>
+                      <Item key="Label">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>TXTLabel</Path>
+                        </Target>
+                        <Property>Text</Property>
+                      </Item>
+                      <Item key="Link">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>selectableFlowControl.FlowOp</Path>
+                        </Target>
+                        <Property>Link</Property>
+                      </Item>
+                      <Item key="EnabledBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                        </Target>
+                      </Item>
+                      <Item key="Enabled">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                        </Target>
+                        <Property>Enabled</Property>
+                      </Item>
+                      <Item key="LockVisible">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>IMGLock</Path>
+                        </Target>
+                        <Property>Visible</Property>
+                      </Item>
+                      <Item key="VisibleBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                        </Target>
+                      </Item>
+                      <Item key="ScriptSelectEventHash">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>selectableFlowControl.ScriptEventOp</Path>
+                        </Target>
+                        <Property>HashParameter</Property>
+                      </Item>
+                      <Item key="ScriptEventSelectUIChannel">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>selectableFlowControl.ScriptEventOp</Path>
+                        </Target>
+                        <Property>EventChannel</Property>
+                      </Item>
+                    </PropertyKeys>
+                  </Template>
+                </Item>
+                <Item type="UITemplateStreamingDependencyResource">
+                  <Name>pause/script_list_panel</Name>
+                  <Template>
+                    <Id>pause_script_list_panel</Id>
+                    <PropertyKeys/>
+                  </Template>
+                </Item>
+                <Item type="UITemplateStreamingDependencyResource">
+                  <Name>pause/title</Name>
+                  <Template>
+                    <Id>pause_title</Id>
+                    <PropertyKeys>
+                      <Item key="primaryTitle">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>SPTitle.TXTPrimaryTitle</Path>
+                        </Target>
+                        <Property>Text</Property>
+                      </Item>
+                      <Item key="primaryTitleBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>SPTitle.TXTPrimaryTitle</Path>
+                        </Target>
+                      </Item>
+                      <Item key="dividerVisible">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>SPTitle.IMGDivider</Path>
+                        </Target>
+                        <Property>Visible</Property>
+                      </Item>
+                      <Item key="secondaryTitle">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>SPTitle.TXTSecondaryTitle</Path>
+                        </Target>
+                        <Property>Text</Property>
+                      </Item>
+                      <Item key="secondaryTitleBinding">
+                        <Target>
+                          <PathType>PATH_LOCAL</PathType>
+                          <Path>SPTitle.TXTSecondaryTitle</Path>
+                        </Target>
+                      </Item>
+                    </PropertyKeys>
+                  </Template>
+                </Item>
+                <Item type="uiScriptDependencyResource">
+                  <Name>pause_menu</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>map_main_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>help/main_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>settings/flow/settings_main_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>pause/game_menu_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>pause/game_menu_mp_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>pause/player/player_sp_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>pause/player/player_mp_flow</Name>
+                </Item>
+                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                  <Name>pause/progress/progress_main_flow</Name>
+                </Item>
+              </Resources>
+              <Timeout value="5000.00000000"/>
+            </State>
+            <LinkMap>
+              <Item key="next">
+                <Target>audio_scene</Target>
+                <LinkType type="rage__fwuiLinkTypeForward"/>
+              </Item>
+              <Item key="failed">
+                <Target>exit_to_game</Target>
+                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+              </Item>
+            </LinkMap>
+            <Children>
+              <Item>
+                <ID>audio_scene</ID>
+                <State type="StateSetAudioScene">
+                  <Scene>frontend_menu</Scene>
+                  <SceneSet>menu_scenes</SceneSet>
+                </State>
+                <LinkMap>
+                  <Item key="next">
+                    <Target>audio_feedback_context</Target>
+                    <LinkType type="rage__fwuiLinkTypeForward"/>
+                  </Item>
+                </LinkMap>
+                <Children>
+                  <Item>
+                    <ID>audio_feedback_context</ID>
+                    <State type="StateSetFeedbackContext">
+                      <ContextType>PAUSE_MENU</ContextType>
+                    </State>
+                    <LinkMap>
+                      <Item key="next">
+                        <Target>input_context_switch</Target>
+                      </Item>
+                    </LinkMap>
+                    <Children>
+                      <Item>
+                        <ID>input_context_switch</ID>
+                        <State type="StateSetInputContext">
+                          <ContextType>FRONTEND</ContextType>
+                        </State>
+                        <LinkMap>
+                          <Item key="next">
+                            <Target>store_direct_check</Target>
+                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                          </Item>
+                        </LinkMap>
+                        <Children>
+                          <Item>
+                            <ID>store_direct_check</ID>
+                            <State type="rage__StateDataCheckBoolValue">
+                              <Path>
+                                <pathElements>
+                                  <Item>ScriptDatastoreRoot</Item>
+                                  <Item>AppStore</Item>
+                                  <Item>openDirect</Item>
+                                </pathElements>
+                              </Path>
+                              <WaitUntilValid value="false"/>
+                            </State>
+                            <LinkMap>
+                              <Item key="yes">
+                                <Target>store_direct</Target>
+                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                              </Item>
+                              <Item key="no">
+                                <Target>^.pause_menu_decision_state</Target>
+                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                              </Item>
+                              <Item key="failed">
+                                <Target>^.pause_menu_decision_state</Target>
+                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                              </Item>
+                            </LinkMap>
+                            <Children>
+                              <Item>
+                                <ID>store_direct</ID>
+                                <State type="rage__StateResourceLoader">
+                                  <Resources>
+                                    <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                                      <Name>script_store/flow/store</Name>
+                                    </Item>
+                                  </Resources>
+                                  <Timeout value="5000.00000000"/>
+                                </State>
+                                <LinkMap>
+                                  <Item key="next">
+                                    <Target>store_direct_flow</Target>
+                                  </Item>
+                                  <Item key="failed">
+                                    <Target>exit_to_game</Target>
+                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                  </Item>
+                                </LinkMap>
+                                <Children>
+                                  <Item>
+                                    <ID>store_direct_flow</ID>
+                                    <State type="rage__StateFlowblockHost">
+                                      <Name>script_store/flow/store</Name>
+                                    </State>
+                                    <LinkMap>
+                                      <Item key="exit">
+                                        <Target>exit_to_game</Target>
+                                        <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                        <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                      </Item>
+                                      <Item key="exit_to_game">
+                                        <Target>exit_to_game</Target>
+                                        <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                        <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                      </Item>
+                                    </LinkMap>
+                                  </Item>
+                                </Children>
+                              </Item>
+                            </Children>
+                          </Item>
+                          <Item>
+                            <ID>pause_menu_decision_state</ID>
+                            <State type="PauseModeDecisionState"/>
+                            <LinkMap>
+                              <Item key="next">
+                                <Target>pause_script_host</Target>
+                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                              </Item>
+                              <Item key="to_simple">
+                                <Target>pause_main_simple</Target>
+                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                              </Item>
+                            </LinkMap>
+                            <Children>
+                              <Item>
+                                <ID>pause_script_host</ID>
+                                <State type="StateScriptHost">
+                                  <ScriptPath>pause_menu</ScriptPath>
+                                  <StackSizeID>PAUSE_MENU_SCRIPT</StackSizeID>
+                                </State>
+                                <LinkMap>
+                                  <Item key="next">
+                                    <Target>pause_main</Target>
+                                  </Item>
+                                </LinkMap>
+                                <Children>
+                                  <Item>
+                                    <ID>pause_main</ID>
+                                    <State type="PauseRenderPhaseStateDecorator">
+                                      <Owner>OWNER_PAUSEMENU</Owner>
+                                      <InnerState type="StateDispatchScriptEventDecorator">
+                                        <Channel>PAUSE_MENU_CONTROL</Channel>
+                                        <Event>
+                                          <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                                          <HashParameter>PAUSE_MAIN</HashParameter>
+                                        </Event>
+                                        <DispatchOnFocusGained value="true"/>
+                                        <InnerState type="StateUIObjectStreamedSceneHost">
+                                          <HideSceneOnAttachment value="true"/>
+                                          <AlwaysFocus value="true"/>
+                                          <GCOnRemove value="true"/>
+                                          <TransitionModule>
+                                            <TryToHideOnSuspended value="false"/>
+                                          </TransitionModule>
+                                          <SceneName>pause/script_main</SceneName>
+                                        </InnerState>
+                                      </InnerState>
+                                    </State>
+                                    <LinkMap>
+                                      <Item key="next">
+                                        <Target>help_direct_check</Target>
+                                      </Item>
+                                    </LinkMap>
+                                    <Children>
+                                      <Item>
+                                        <ID>help_direct_check</ID>
+                                        <State type="rage__StateDataCheckBoolValue">
+                                          <Path>
+                                            <pathElements>
+                                              <Item>ScriptDatastoreRoot</Item>
+                                              <Item>AppHelpMenu</Item>
+                                              <Item>openDirect</Item>
+                                            </pathElements>
+                                          </Path>
+                                          <WaitUntilValid value="false"/>
+                                        </State>
+                                        <LinkMap>
+                                          <Item key="yes">
+                                            <Target>help_direct_flow</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="no">
+                                            <Target>^.settings_direct_check</Target>
+                                          </Item>
+                                          <Item key="failed">
+                                            <Target>^.settings_direct_check</Target>
+                                          </Item>
+                                        </LinkMap>
+                                        <Children>
+                                          <Item>
+                                            <ID>help_direct_flow</ID>
+                                            <State type="rage__StateFlowblockHost">
+                                              <Name>help/main_flow</Name>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>exit_to_game</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                        </Children>
+                                      </Item>
+                                      <Item>
+                                        <ID>settings_direct_check</ID>
+                                        <State type="rage__StateDataCheckBoolValue">
+                                          <Path>
+                                            <pathElements>
+                                              <Item>ScriptDatastoreRoot</Item>
+                                              <Item>AppSettingsMenu</Item>
+                                              <Item>openDirect</Item>
+                                            </pathElements>
+                                          </Path>
+                                          <WaitUntilValid value="false"/>
+                                        </State>
+                                        <LinkMap>
+                                          <Item key="yes">
+                                            <Target>settings_direct_event</Target>
+                                          </Item>
+                                          <Item key="no">
+                                            <Target>^.root_index</Target>
+                                          </Item>
+                                          <Item key="failed">
+                                            <Target>^.root_index</Target>
+                                          </Item>
+                                        </LinkMap>
+                                        <Children>
+                                          <Item>
+                                            <ID>settings_direct_event</ID>
+                                            <State type="StateDispatchScriptEvent">
+                                              <Channel>SCRIPT_SETTINGS</Channel>
+                                              <Event>
+                                                <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                                                <HashParameter>OPEN_DIRECT</HashParameter>
+                                              </Event>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="next">
+                                                <Target>^.^.root_index.settings_general_host</Target>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                        </Children>
+                                      </Item>
+                                      <Item>
+                                        <ID>root_index</ID>
+                                        <State type="StateDispatchScriptEventDecorator">
+                                          <Channel>PAUSE_MENU_CONTROL</Channel>
+                                          <Event>
+                                            <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                                            <HashParameter>PAUSE_ROOT</HashParameter>
+                                          </Event>
+                                          <DispatchOnFocusGained value="true"/>
+                                          <InnerState type="StateGoogleAnalyticsDecorator">
+                                            <Path>/pause</Path>
+                                            <OmitAsLeaf value="true"/>
+                                            <InnerState type="StateUIObjectStreamedSceneHost">
+                                              <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_LIST_HOST_ANIM.GRD_LIST_HOST_SPACER.PAUSEMENU_LIST_VB.PAUSEMENU_LIST_HOST</ParentPath>
+                                              <EnterAnimation>Pausemenu_Enter</EnterAnimation>
+                                              <ExitAnimation>Pausemenu_Exit</ExitAnimation>
+                                              <FocusGainedAnimation>pausemenu_submenu_enter</FocusGainedAnimation>
+                                              <FocusLostAnimation>pausemenu_submenu_exit</FocusLostAnimation>
+                                              <RestartInputsOnRemove value="true"/>
+                                              <TransitionModule>
+                                                <TryToHideOnSuspended value="false"/>
+                                                <PlayFocusGainedAnimationOnEnter value="false"/>
+                                                <PlayFocusLostAnimationOnExit value="false"/>
+                                              </TransitionModule>
+                                              <SceneName>pause/indices/root_index</SceneName>
+                                            </InnerState>
+                                          </InnerState>
+                                        </State>
+                                        <LinkMap>
+                                          <Item key="to_map">
+                                            <Target>map_activity</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_hub">
+                                            <Target>hub_flow_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_help">
+                                            <Target>help_flow_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_progress">
+                                            <Target>progress_flow_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_abilities">
+                                            <Target>abilities_flow_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_stats">
+                                            <Target>player_network_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_online">
+                                            <Target>online_menu_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_store">
+                                            <Target>store_menu_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="TO_NATURALIST">
+                                            <Target>naturalist_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_collectors_bag">
+                                            <Target>collectors_bag_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_socialClub">
+                                            <Target>social_club_feed_main_flow_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_game">
+                                            <Target>game_menu_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="to_settings">
+                                            <Target>settings_app_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="TO_SETTINGS_GENERAL">
+                                            <Target>settings_general_host</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="quit_game">
+                                            <Target>quit_game</Target>
+                                            <LinkType type="rage__fwuiLinkTypeForward"/>
+                                          </Item>
+                                          <Item key="exit_to_game">
+                                            <Target>exit_to_game</Target>
+                                            <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                          </Item>
+                                        </LinkMap>
+                                        <Children>
+                                          <Item>
+                                            <ID>quit_game</ID>
+                                            <State type="StateQuitGame"/>
+                                            <LinkMap>
+                                              <Item key="back">
+                                                <Target>^</Target>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>map_activity</ID>
+                                            <State type="rage__StateActivitySentinel">
+                                              <ActivityID>map_main</ActivityID>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="next">
+                                                <Target>map_flow_host</Target>
+                                                <LinkType type="rage__fwuiLinkTypeForward"/>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>map_flow_host</ID>
+                                                <State type="rage__StateAppLauncher">
+                                                  <AppID>map</AppID>
+                                                  <EntryPoint>FromPauseMenu</EntryPoint>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                  <Item key="exit_to_game">
+                                                    <Target>exit_to_game</Target>
+                                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                          </Item>
+                                          <Item>
+                                            <ID>social_club_feed_main_flow_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>social_club_feed</AppID>
+                                              <EntryPoint>launch_to_feed</EntryPoint>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                              <Item key="exit_to_game">
+                                                <Target>exit_to_game</Target>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>hub_flow_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>hub</AppID>
+                                              <EntryPoint>FromPauseMenu</EntryPoint>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>help_flow_host</ID>
+                                            <State type="rage__StateFlowblockHost">
+                                              <Name>help/main_flow</Name>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>store_menu_host</ID>
+                                            <State type="rage__StateResourceLoader">
+                                              <Resources>
+                                                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                                                  <Name>script_store/flow/store</Name>
+                                                </Item>
+                                              </Resources>
+                                              <Timeout value="5000.00000000"/>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="next">
+                                                <Target>store_flow</Target>
+                                              </Item>
+                                              <Item key="failed">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>store_flow</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>script_store/flow/store</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                  <Item key="exit_to_game">
+                                                    <Target>exit_to_game</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                          </Item>
+                                          <Item>
+                                            <ID>collectors_bag_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>collectors</AppID>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                              <Item key="exit_to_game">
+                                                <Target>exit_to_game</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>naturalist_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>naturalist</AppID>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                              <Item key="exit_to_game">
+                                                <Target>exit_to_game</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>game_menu_host</ID>
+                                            <State type="StateIsNetworkGameInProgress"/>
+                                            <LinkMap>
+                                              <Item key="yes">
+                                                <Target>game_menu_host_mp</Target>
+                                              </Item>
+                                              <Item key="no">
+                                                <Target>game_menu_host_sp</Target>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>game_menu_host_sp</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/game_menu_flow</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                  <Item key="exit_to_game">
+                                                    <Target>exit_to_game</Target>
+                                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                              <Item>
+                                                <ID>game_menu_host_mp</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/game_menu_mp_flow</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                  <Item key="exit_to_game">
+                                                    <Target>exit_to_game</Target>
+                                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                            <AutoHandleIDs>
+                                              <Item>story</Item>
+                                            </AutoHandleIDs>
+                                          </Item>
+                                          <Item>
+                                            <ID>settings_app_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>settings_menu</AppID>
+                                              <EntryPoint>pause_index</EntryPoint>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                              <Item key="exit_to_game">
+                                                <Target>exit_to_game</Target>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                            <AutoHandleIDs>
+                                              <Item>pause_index</Item>
+                                              <Item>pause_controls</Item>
+                                              <Item>pause_graphics</Item>
+                                              <Item>pause_audio</Item>
+                                              <Item>pause_display</Item>
+                                              <Item>pause_camera</Item>
+                                              <Item>pause_general</Item>
+                                              <Item>pause_dev</Item>
+                                              <Item>pause_cheats</Item>
+                                              <Item>pause_benchmark_results</Item>
+                                            </AutoHandleIDs>
+                                          </Item>
+                                          <Item>
+                                            <ID>settings_general_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>settings_menu</AppID>
+                                              <EntryPoint>pause_general</EntryPoint>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                              <Item key="exit_to_game">
+                                                <Target>exit_to_game</Target>
+                                                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                              </Item>
+                                            </LinkMap>
+                                            <AutoHandleIDs>
+                                              <Item>pause_index</Item>
+                                              <Item>pause_controls</Item>
+                                              <Item>pause_graphics</Item>
+                                              <Item>pause_audio</Item>
+                                              <Item>pause_display</Item>
+                                              <Item>pause_camera</Item>
+                                              <Item>pause_general</Item>
+                                              <Item>pause_dev</Item>
+                                              <Item>pause_cheats</Item>
+                                              <Item>pause_benchmark_results</Item>
+                                            </AutoHandleIDs>
+                                          </Item>
+                                          <Item>
+                                            <ID>progress_flow_host</ID>
+                                            <State type="StateIsNetworkGameInProgress"/>
+                                            <LinkMap>
+                                              <Item key="yes">
+                                                <Target>progress_mp_host</Target>
+                                              </Item>
+                                              <Item key="no">
+                                                <Target>progress_sp_host</Target>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>progress_mp_host</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/progress/progress_main_flow</Name>
+                                                  <EntryPoint>mp</EntryPoint>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                              <Item>
+                                                <ID>progress_sp_host</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/progress/progress_main_flow</Name>
+                                                  <EntryPoint>sp</EntryPoint>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                          </Item>
+                                          <Item>
+                                            <ID>abilities_flow_host</ID>
+                                            <State type="rage__StateAppLauncher">
+                                              <AppID>abilities</AppID>
+                                              <EntryPoint>FromPauseMenu</EntryPoint>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="exit">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                            </LinkMap>
+                                          </Item>
+                                          <Item>
+                                            <ID>player_network_host</ID>
+                                            <State type="StateIsNetworkGameInProgress"/>
+                                            <LinkMap>
+                                              <Item key="yes">
+                                                <Target>player_mp_host</Target>
+                                              </Item>
+                                              <Item key="no">
+                                                <Target>player_sp_host</Target>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>player_sp_host</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/player/player_sp_flow</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                              <Item>
+                                                <ID>player_mp_host</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>pause/player/player_mp_flow</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                          </Item>
+                                          <Item>
+                                            <ID>online_menu_host</ID>
+                                            <State type="rage__StateResourceLoader">
+                                              <Resources>
+                                                <Item type="rage__fwuiFlowBlockStreamingDependencyResource">
+                                                  <Name>script_landing/flow/landing_flow</Name>
+                                                </Item>
+                                              </Resources>
+                                              <Timeout value="5000.00000000"/>
+                                            </State>
+                                            <LinkMap>
+                                              <Item key="next">
+                                                <Target>online_landing_flow</Target>
+                                              </Item>
+                                              <Item key="failed">
+                                                <Target>^</Target>
+                                                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                              </Item>
+                                            </LinkMap>
+                                            <Children>
+                                              <Item>
+                                                <ID>online_landing_flow</ID>
+                                                <State type="rage__StateFlowblockHost">
+                                                  <Name>script_landing/flow/landing_flow</Name>
+                                                </State>
+                                                <LinkMap>
+                                                  <Item key="exit">
+                                                    <Target>^.^</Target>
+                                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                                  </Item>
+                                                  <Item key="exit_to_game">
+                                                    <Target>exit_to_game</Target>
+                                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                                  </Item>
+                                                </LinkMap>
+                                              </Item>
+                                            </Children>
+                                          </Item>
+                                        </Children>
+                                      </Item>
+                                    </Children>
+                                  </Item>
+                                </Children>
+                              </Item>
+                              <Item>
+                                <ID>pause_main_simple</ID>
+                                <State type="PauseRenderPhaseStateDecorator">
+                                  <Owner>OWNER_PAUSEMENU</Owner>
+                                  <InnerState type="StateUIObjectStreamedSceneHost">
+                                    <AlwaysFocus value="true"/>
+                                    <GCOnRemove value="true"/>
+                                    <SceneName>pause/main_simple</SceneName>
+                                  </InnerState>
+                                </State>
+                                <LinkMap>
+                                  <Item key="back">
+                                    <Target>exit_to_game</Target>
+                                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                    <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                  </Item>
+                                </LinkMap>
+                              </Item>
+                            </Children>
+                          </Item>
+                          <Item>
+                            <ID>pause_script_host_direct</ID>
+                            <State type="StateScriptHost">
+                              <ScriptPath>pause_menu</ScriptPath>
+                              <StackSizeID>PAUSE_MENU_SCRIPT</StackSizeID>
+                            </State>
+                            <Children>
+                              <Item>
+                                <ID>pause_main_direct</ID>
+                                <State type="PauseRenderPhaseStateDecorator">
+                                  <Owner>OWNER_PAUSEMENU</Owner>
+                                  <InnerState type="StateUIObjectStreamedSceneHost">
+                                    <AlwaysFocus value="true"/>
+                                    <GCOnRemove value="true"/>
+                                    <TransitionModule>
+                                      <TryToHideOnSuspended value="false"/>
+                                    </TransitionModule>
+                                    <SceneName>pause/main</SceneName>
+                                  </InnerState>
+                                </State>
+                                <Children>
+                                  <Item>
+                                    <ID>pausemenu_direct_exit_flow</ID>
+                                    <State type="rage__StateFlowblockHost">
+                                      <Name>pause/pausemenu_direct_exit_flow</Name>
+                                      <HostingMode>ACTION_ON_EXITING</HostingMode>
+                                    </State>
+                                    <Children>
+                                      <Item>
+                                        <ID>mp_game_menu_direct</ID>
+                                        <State type="rage__StateFlowblockHost">
+                                          <Name>pause/game_menu_mp_flow</Name>
+                                        </State>
+                                        <LinkMap>
+                                          <Item key="exit">
+                                            <Target>exit_to_game</Target>
+                                            <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                          </Item>
+                                          <Item key="exit_to_game">
+                                            <Target>exit_to_game</Target>
+                                            <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                          </Item>
+                                        </LinkMap>
+                                        <AutoHandleIDs>
+                                          <Item>mp_game_menu_direct</Item>
+                                        </AutoHandleIDs>
+                                      </Item>
+                                      <Item>
+                                        <ID>stats_flow_host_direct</ID>
+                                        <State type="rage__StateFlowblockHost">
+                                          <Name>pause/player/player_sp_flow</Name>
+                                        </State>
+                                        <LinkMap>
+                                          <Item key="exit">
+                                            <Target>exit_to_game</Target>
+                                            <LinkType type="rage__fwuiLinkTypeBackward"/>
+                                            <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+                                          </Item>
+                                        </LinkMap>
+                                        <AutoHandleIDs>
+                                          <Item>stats_general</Item>
+                                          <Item>stats_health</Item>
+                                          <Item>stats_stamina</Item>
+                                          <Item>stats_deadeye</Item>
+                                          <Item>stats_horse</Item>
+                                        </AutoHandleIDs>
+                                      </Item>
+                                    </Children>
+                                  </Item>
+                                </Children>
+                              </Item>
+                            </Children>
+                          </Item>
+                        </Children>
+                      </Item>
+                    </Children>
+                  </Item>
+                </Children>
+              </Item>
+            </Children>
+          </Item>
+        </Children>
+      </Item>
+    </Children>
+  </FlowRoot>
+</rage__fwuiFlowBlock>

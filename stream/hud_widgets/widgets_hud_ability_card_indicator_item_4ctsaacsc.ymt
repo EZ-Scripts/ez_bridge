@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIPanel>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+      <height value="40"/>
+      <width value="24"/>
+    </params>
+  </LayoutParams>
+  <Visible value="false"/>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiDisplayObjectBehavior">
+        <SymbolName>fcContainer</SymbolName>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+  <MemberBindings>
+    <Item>
+      <MemberName>Visible</MemberName>
+      <Setup>
+        <Path>ability_card_equipped</Path>
+        <PathType>PATH_RELATIVE</PathType>
+      </Setup>
+    </Item>
+  </MemberBindings>
+  <Children>
+    <Item type="UIImage">
+      <Name>IMG_CardBG</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <TextureDictionary>ability_card_indicator</TextureDictionary>
+      <Texture>ABILITY_CARDS_BACKGROUND</Texture>
+      <MemberBindings>
+        <Item>
+          <MemberName>Color</MemberName>
+          <Setup>
+            <Path>ability_card_color</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+          <Converter type="rage__fwuiHashStringDictionaryConversion">
+            <ApplyDefault value="true"/>
+            <Default>COLOR_WHEEL_ITEM_DISABLED</Default>
+            <Dictionary>
+              <Item key="COLOR_PURE_WHITE">COLOR_WHEEL_ITEM_DISABLED</Item>
+            </Dictionary>
+          </Converter>
+        </Item>
+        <Item>
+          <MemberName>Alpha</MemberName>
+          <Setup>
+            <Path>ability_card_highlight_opacity</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+    <Item type="UIImage">
+      <Name>IMG_CardFG</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <TextureDictionary>ability_card_indicator</TextureDictionary>
+      <MemberBindings>
+        <Item>
+          <MemberName>Texture</MemberName>
+          <Setup>
+            <Path>ability_card_texture_dictionary</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+          <Converter type="rage__fwuiHashStringDictionaryConversion">
+            <ApplyDefault value="true"/>
+            <Default>ABILITY_CARDS_ICON_ACTIVE</Default>
+            <Dictionary>
+              <Item key="ability_cards_set_a">ABILITY_CARDS_ICON_ACTIVE</Item>
+              <Item key="ability_cards_set_b">ABILITY_CARDS_ICON_RECOVERY</Item>
+              <Item key="ability_cards_set_c">ABILITY_CARDS_ICON_COMBAT</Item>
+              <Item key="ability_cards_set_d">ABILITY_CARDS_ICON_DEFENCE</Item>
+            </Dictionary>
+          </Converter>
+        </Item>
+      </MemberBindings>
+    </Item>
+  </Children>
+</UIPanel>

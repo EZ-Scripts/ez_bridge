@@ -1,0 +1,299 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIPanel>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+    </params>
+  </LayoutParams>
+  <Style>MTILE_SQUARE_LARGE</Style>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiScreenFocusableBehavior">
+        <Name>focusable</Name>
+      </Item>
+      <Item type="uiScreenSelectableBehavior">
+        <Name>accept</Name>
+        <FlowOp/>
+        <ScriptEventOp>
+          <EventChannel>SCRIPT_HELP</EventChannel>
+        </ScriptEventOp>
+        <Message>fwuiInputMessageAccept</Message>
+        <Flags>OP_TRIGGER_FLAGS_ON_SELECT</Flags>
+        <HintText>IB_SELECT</HintText>
+      </Item>
+      <Item type="uiFocusedScriptEventBehavior">
+        <Name>focusScriptEventBehavior</Name>
+        <DispatchUnfocusEvent value="false"/>
+        <EventChannel>SCRIPT_HELP</EventChannel>
+      </Item>
+      <Item type="uiAdornmentTargetBehavior">
+        <AdornmentID>highlight_adornment_tiled</AdornmentID>
+        <HoverAdornmentID>hover_adornment_tiled</HoverAdornmentID>
+      </Item>
+      <Item type="uiBehaviorDataBindingBehavior">
+        <MemberBindingLinks>
+          <Item>
+            <MemberPath>
+              <Path>accept.HintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.label</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>accept.RawHintText</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.labelRaw</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>accept.HintVisible</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.visible</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>accept.StartEnabled</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.enabled</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>accept.FlowOp.Link</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.link</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>accept.ScriptEventOp.HashParameter</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>Prompts.Accept.event</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+          <Item>
+            <MemberPath>
+              <Path>focusScriptEventBehavior.HashParameter</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>id</Path>
+              <PathType>PATH_RELATIVE</PathType>
+            </BindingSetup>
+          </Item>
+        </MemberBindingLinks>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+  <MemberBindings>
+    <Item>
+      <MemberName>Enabled</MemberName>
+      <Setup>
+        <Path>empty</Path>
+        <PathType>PATH_RELATIVE</PathType>
+      </Setup>
+      <Converter type="rage__fwuiBoolValueConversionBase">
+        <TargetValue type="rage__fwuiValueBool">
+          <value value="false"/>
+        </TargetValue>
+        <Operator>EQUAL</Operator>
+      </Converter>
+    </Item>
+    <Item>
+      <MemberName>Visible</MemberName>
+      <Setup>
+        <Path>empty</Path>
+        <PathType>PATH_RELATIVE</PathType>
+      </Setup>
+      <Converter type="rage__fwuiBoolValueConversionBase">
+        <TargetValue type="rage__fwuiValueBool">
+          <value value="false"/>
+        </TargetValue>
+        <Operator>EQUAL</Operator>
+      </Converter>
+    </Item>
+  </MemberBindings>
+  <Children>
+    <Item type="UIImage">
+      <Name>IMG_TilePanel</Name>
+      <Color>COLOR_WHITE</Color>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <MemberBindings>
+        <Item>
+          <MemberName>TextureDictionary</MemberName>
+          <Setup>
+            <Path>textureTxd</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>Texture</MemberName>
+          <Setup>
+            <Path>textureName</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+    <Item type="UIText">
+      <Name>TXT_CenterTitle</Name>
+      <IsRichText value="true"/>
+      <Style>PAUSE_METRO_TEXTUAL</Style>
+      <UseLayoutEngine value="true"/>
+      <MemberBindings>
+        <Item>
+          <MemberName>Visible</MemberName>
+          <Setup>
+            <Path>isLocked</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+          <Converter type="rage__fwuiBoolValueConversion">
+            <Invert value="true"/>
+          </Converter>
+        </Item>
+        <Item>
+          <MemberName>Text</MemberName>
+          <Setup>
+            <Path>label</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>RawText</MemberName>
+          <Setup>
+            <Path>labelRaw</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+    <Item type="UIStackPanel">
+      <Name>SP_LockedTitle</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+          <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+          <leftMargin value="14"/>
+          <rightMargin value="14"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__StackPanelParams">
+            <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <MemberBindings>
+        <Item>
+          <MemberName>Visible</MemberName>
+          <Setup>
+            <Path>isLocked</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+      <Children>
+        <Item type="UIImage">
+          <Name>IMG_Lock</Name>
+          <TextureDictionary>generic_textures</TextureDictionary>
+          <Texture>LOCK</Texture>
+          <Color>COLOR_WHITE</Color>
+          <UseLayoutEngine value="true"/>
+          <LayoutParams type="rage__LayoutParamInstanceAsset">
+            <params>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <width value="30"/>
+              <height value="30"/>
+              <bottomMargin value="10"/>
+            </params>
+          </LayoutParams>
+          <SpecializedLayoutParams>
+            <Item type="rage__SpecializedParamInstanceAsset">
+              <params type="rage__fwuiStretchParams">
+                <Stretch>FILL</Stretch>
+              </params>
+            </Item>
+          </SpecializedLayoutParams>
+        </Item>
+        <Item type="UIText">
+          <Name>TXT_LockedTitle</Name>
+          <IsRichText value="true"/>
+          <Style>PAUSE_METRO_TEXTUAL</Style>
+          <UseLayoutEngine value="true"/>
+          <LayoutParams type="rage__LayoutParamInstanceAsset">
+            <params>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <leftMargin value="2"/>
+            </params>
+          </LayoutParams>
+          <MemberBindings>
+            <Item>
+              <MemberName>Text</MemberName>
+              <Setup>
+                <Path>label</Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Setup>
+            </Item>
+            <Item>
+              <MemberName>RawText</MemberName>
+              <Setup>
+                <Path>labelRaw</Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Setup>
+            </Item>
+          </MemberBindings>
+        </Item>
+      </Children>
+    </Item>
+  </Children>
+</UIPanel>

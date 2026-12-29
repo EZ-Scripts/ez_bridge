@@ -1,0 +1,176 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIGrid>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+    </params>
+  </LayoutParams>
+  <SpecializedLayoutParams>
+    <Item type="rage__SpecializedParamInstanceAsset">
+      <params type="rage__GridParams">
+        <columns>
+          <Item>
+            <size value="1"/>
+            <type>SIZING_TYPE_STAR</type>
+          </Item>
+        </columns>
+        <rows>
+          <Item>
+            <type>SIZING_TYPE_AUTO</type>
+          </Item>
+          <Item>
+            <type>SIZING_TYPE_AUTO</type>
+          </Item>
+          <Item>
+            <type>SIZING_TYPE_AUTO</type>
+          </Item>
+        </rows>
+      </params>
+    </Item>
+  </SpecializedLayoutParams>
+  <Children>
+    <Item type="UIImage">
+      <Name>IMGBg</Name>
+      <Color>COLOR_WHITE</Color>
+      <TextureDictionary>pausemenu_textures</TextureDictionary>
+      <Texture>HELP_CARD_BG</Texture>
+      <FlipHorizontal value="true"/>
+      <Alpha value="10"/>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+          <topMargin value="-4"/>
+          <bottomMargin value="-4"/>
+          <leftMargin value="-4"/>
+          <rightMargin value="-4"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <row value="0"/>
+            <column value="0"/>
+            <rowSpan value="3"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+    </Item>
+    <Item type="UIImage">
+      <Name>IMGMainImage</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+          <verticalAlignment>VALIGN_TOP</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+          <maxWidth value="432"/>
+          <maxHeight value="243"/>
+          <leftMargin value="15"/>
+          <topMargin value="15"/>
+          <rightMargin value="15"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__fwuiStretchParams">
+            <Stretch>FILL</Stretch>
+          </params>
+        </Item>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <row value="0"/>
+            <column value="0"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <MemberBindings>
+        <Item>
+          <MemberName>TextureDictionary</MemberName>
+          <Setup>
+            <Path>textureTxd</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>Texture</MemberName>
+          <Setup>
+            <Path>textureName</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+    <Item type="UIText">
+      <Name>TXTTitle</Name>
+      <IsRichText value="true"/>
+      <UseLayoutEngine value="true"/>
+      <Style>PAUSE_HELP_ARTICLE_TITLE</Style>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <row value="1"/>
+            <column value="0"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <MemberBindings>
+        <Item>
+          <MemberName>Text</MemberName>
+          <Setup>
+            <Path>label</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>RawText</MemberName>
+          <Setup>
+            <Path>labelRaw</Path>
+            <PathType>PATH_RELATIVE</PathType>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+    <Item type="UIText">
+      <Name>TXTDesc</Name>
+      <UseLayoutEngine value="true"/>
+      <Style>PAUSE_HELP_ARTICLE_BODY</Style>
+      <IsRichText value="true"/>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridChildParams">
+            <row value="2"/>
+            <column value="0"/>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <MemberBindings>
+        <Item>
+          <MemberName>Text</MemberName>
+          <Setup>
+            <Path>description</Path>
+          </Setup>
+        </Item>
+        <Item>
+          <MemberName>RawText</MemberName>
+          <Setup>
+            <Path>descriptionRaw</Path>
+          </Setup>
+        </Item>
+      </MemberBindings>
+    </Item>
+  </Children>
+</UIGrid>

@@ -1,0 +1,104 @@
+/* Walkthrough (walkthrough.js): everything but the part being explained is dimmed.
+ * Stands on its own, so it can be loaded on any page without ez.css. */
+@font-face { font-family: EzWalkTitle; src: url(fonts/crock.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: EzWalkText; src: url(fonts/Hapna.ttf) format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: EzWalkText; src: url(fonts/HapnaBold.ttf) format("truetype"); font-weight: 700; font-display: block; }
+
+.ez-walk, .ez-walk * { box-sizing: border-box; margin: 0; padding: 0; }
+.ez-walk {
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    overflow: hidden;
+    color: #fff;
+    font: 400 1.65vh/1.5 EzWalkText, sans-serif;
+    user-select: none;
+    animation: ez-walk-in 0.25s ease-out;
+}
+.ez-walk[hidden] { display: none; }
+@keyframes ez-walk-in { from { opacity: 0; } }
+
+/* the hole: its shadow is the dimming */
+.ez-walk__spot {
+    position: absolute;
+    border: 0.2vh solid #fff;
+    box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.72);
+    transition: left 0.22s ease-out, top 0.22s ease-out, width 0.22s ease-out, height 0.22s ease-out;
+}
+.ez-walk.is-centred .ez-walk__spot { border-color: transparent; }
+
+.ez-walk__card {
+    position: absolute;
+    isolation: isolate;
+    width: 42vh;
+    padding: 2vh 2.2vh 1.8vh;
+    transition: left 0.22s ease-out, top 0.22s ease-out;
+}
+.ez-walk__card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(images/background.png) no-repeat;
+    background-size: 100% 100%;
+    filter: invert(87%);
+}
+
+.ez-walk__arrow {
+    position: absolute;
+    z-index: -2;
+    width: 1.6vh;
+    height: 1.6vh;
+    margin-left: -0.8vh;
+    background: #212121;
+    transform: rotate(45deg);
+}
+.ez-walk__card.is-above .ez-walk__arrow { bottom: -0.6vh; }
+.ez-walk__card.is-below .ez-walk__arrow { top: -0.6vh; }
+.ez-walk.is-centred .ez-walk__arrow { display: none; }
+
+.ez-walk__title { font: 400 2.4vh/1.4 EzWalkTitle, serif; letter-spacing: 0.1vh; text-transform: uppercase; }
+.ez-walk__text { margin: 0.6vh 0 1.8vh; color: #d8d4ce; }
+.ez-walk__text b { color: #fff; font-weight: 700; }
+.ez-walk__text p + p { margin-top: 0.9vh; }
+.ez-walk__text kbd {
+    display: inline-block;
+    padding: 0 0.7vh;
+    border: 0.1vh solid #a7a29b;
+    border-radius: 0.3vh;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ez-walk__foot { display: flex; align-items: center; gap: 1vh; }
+.ez-walk__dots { display: flex; gap: 0.7vh; margin-right: auto; }
+.ez-walk__dots i { width: 0.8vh; height: 0.8vh; background: #77736d; transform: rotate(45deg); }
+.ez-walk__dots i.is-on { background: #c4151c; }
+
+.ez-walk button { border: 0; outline: 0; background: none; color: inherit; cursor: pointer; }
+.ez-walk [hidden] { display: none; }
+.ez-walk__skip { margin-right: 0.6vh; color: #a7a29b !important; font: 400 1.4vh EzWalkText, sans-serif; text-decoration: underline; }
+.ez-walk__skip:hover { color: #fff !important; }
+.ez-walk__btn {
+    position: relative;
+    isolation: isolate;
+    height: 3.2vh;
+    padding: 0 1.6vh !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    font: 400 1.45vh EzWalkTitle, serif;
+    letter-spacing: 0.08vh;
+    text-transform: uppercase;
+}
+.ez-walk__btn:hover { background: rgba(255, 255, 255, 0.16) !important; }
+.ez-walk__btn--next, .ez-walk__btn--next:hover { background: none !important; color: #111 !important; }
+.ez-walk__btn--next::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(images/selection_box_bg_1d.png);
+    background-size: 100% 100%;
+}
+.ez-walk__btn--next:hover::before { filter: brightness(0.85); }

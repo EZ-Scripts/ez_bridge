@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIPanel>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+    </params>
+  </LayoutParams>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiDisplayObjectBehavior">
+        <SymbolName>fcContainer</SymbolName>
+      </Item>
+      <Item type="uiScreenNavigationBehavior">
+        <Name>navigable_page</Name>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+  <Children>
+    <Item type="UIGrid">
+      <Name>GRD_HelpTilesLayout</Name>
+      <UseLayoutEngine value="true"/>
+      <LayoutParams type="rage__LayoutParamInstanceAsset">
+        <params>
+          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+          <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+          <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+          <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+          <width value="1731"/>
+          <height value="648"/>
+        </params>
+      </LayoutParams>
+      <SpecializedLayoutParams>
+        <Item type="rage__SpecializedParamInstanceAsset">
+          <params type="rage__GridParams">
+            <columns>
+              <Item>
+                <size value="540"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+              <Item>
+                <size value="54"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+              <Item>
+                <size value="540"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+              <Item>
+                <size value="54"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+              <Item>
+                <size value="540"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+            </columns>
+            <rows>
+              <Item>
+                <size value="1.00010000"/>
+                <type>SIZING_TYPE_STAR</type>
+              </Item>
+              <Item>
+                <size value="54"/>
+                <type>SIZING_TYPE_PIXEL</type>
+              </Item>
+              <Item>
+                <size value="1"/>
+                <type>SIZING_TYPE_STAR</type>
+              </Item>
+            </rows>
+          </params>
+        </Item>
+      </SpecializedLayoutParams>
+      <BehaviorSet>
+        <Behaviors>
+          <Item type="uiScreenNavigationBehavior">
+            <Name>navigable</Name>
+            <NavData>
+              <Flags>NAV_FLAGS_BLOCK_SCREEN_SPACE_TRAVERSAL</Flags>
+            </NavData>
+          </Item>
+        </Behaviors>
+      </BehaviorSet>
+      <Instancing>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="0"/>
+          <PosY value="0"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile0</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="0"/>
+          <PosY value="2"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile1</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="0"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span0</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile_bottom</Type>
+          <PosX value="0"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span1</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="2"/>
+          <PosY value="0"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile2</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="2"/>
+          <PosY value="2"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile3</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="2"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span2</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile_bottom</Type>
+          <PosX value="2"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span3</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="4"/>
+          <PosY value="0"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile4</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="4"/>
+          <PosY value="2"/>
+          <RowSpan value="1"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Tile5</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile</Type>
+          <PosX value="4"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span4</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+        <Item type="UITemplateInstancingItem">
+          <Type>help_index_tile_bottom</Type>
+          <PosX value="4"/>
+          <PosY value="0"/>
+          <RowSpan value="3"/>
+          <ColSpan value="1"/>
+          <Behaviors>
+            <Item type="uiBindingContextBehavior">
+              <Context>
+                <Path>
+                  <pathElements>
+                    <Item>Span5</Item>
+                  </pathElements>
+                </Path>
+                <PathType>PATH_RELATIVE</PathType>
+              </Context>
+            </Item>
+          </Behaviors>
+        </Item>
+      </Instancing>
+    </Item>
+  </Children>
+</UIPanel>

@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<UIStackPanel>
+  <Name>SCRIPT_ITEMS</Name>
+  <UseLayoutEngine value="true"/>
+  <LayoutParams type="rage__LayoutParamInstanceAsset">
+    <params>
+      <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+      <verticalAlignment>VALIGN_TOP</verticalAlignment>
+      <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+      <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+    </params>
+  </LayoutParams>
+  <SpecializedLayoutParams>
+    <Item type="rage__SpecializedParamInstanceAsset">
+      <params type="rage__StackPanelParams">
+        <orientation>PANEL_ORIENT_VERTICAL</orientation>
+        <padding value="-10"/>
+      </params>
+    </Item>
+  </SpecializedLayoutParams>
+  <BehaviorSet>
+    <Behaviors>
+      <Item type="uiScreenNavigationBehavior">
+        <Name>navigable</Name>
+        <NavData>
+          <Flags>NAV_FLAGS_WRAPPING_Y</Flags>
+        </NavData>
+      </Item>
+      <Item type="uiSetFocusOnNavigableBehavior">
+        <Name>navigableFocus</Name>
+      </Item>
+      <Item type="uiBehaviorDataBindingBehavior">
+        <MemberBindingLinks>
+          <Item>
+            <MemberPath>
+              <Path>navigableFocus.FocusIndex</Path>
+              <PathType>PATH_LOCAL</PathType>
+            </MemberPath>
+            <BindingSetup>
+              <Path>ScriptDatastoreRoot.AppPauseMenu.focusIndex</Path>
+              <PathType>PATH_ABSOLUTE</PathType>
+            </BindingSetup>
+          </Item>
+        </MemberBindingLinks>
+        <BindingContextScopes>
+          <Item>BINDING_CONTEXT_CHILD_CREATION</Item>
+        </BindingContextScopes>
+      </Item>
+      <Item type="uiDisplayObjectBehavior">
+        <SymbolName>fcContainer</SymbolName>
+      </Item>
+      <Item type="uiDynamicItemCreationBehavior">
+        <Name>creator</Name>
+        <ItemCreator>
+          <TypeConverter>
+            <Dictionary>
+              <Item key="itemEntry">pause_list_item</Item>
+            </Dictionary>
+          </TypeConverter>
+        </ItemCreator>
+        <BindingContext type="rage__fwuiHashPathContext">
+          <Path>ScriptDatastoreRoot.AppPauseMenu.Items</Path>
+          <PathType>PATH_ABSOLUTE</PathType>
+        </BindingContext>
+      </Item>
+    </Behaviors>
+  </BehaviorSet>
+</UIStackPanel>

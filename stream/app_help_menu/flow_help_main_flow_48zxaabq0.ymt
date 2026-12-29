@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<rage__fwuiFlowBlock>
+  <ID>help_main_flow</ID>
+  <EntryPoints>
+    <Item>
+      <Target>input_context_switch</Target>
+      <ID>default</ID>
+      <Guid>9a38b3d6-442b-42b6-bca0-b4c20be18cd9</Guid>
+    </Item>
+    <Item>
+      <Target>articles_direct.articles_screen_direct</Target>
+      <ID>articles</ID>
+      <Guid>514aeaed-4312-4918-b8fb-3b9c5504f87d</Guid>
+    </Item>
+    <Item>
+      <Target>articles_direct.articles_screen_direct</Target>
+      <ID>subarticles</ID>
+      <Guid>bb83e405-8821-40f1-9e6e-17aaa86d3e0a</Guid>
+    </Item>
+  </EntryPoints>
+  <ExitPoints>
+    <Item>
+      <ID>exit</ID>
+      <Guid>1d7383e2-940d-4aa6-8e49-0aafddfdecc9</Guid>
+    </Item>
+  </ExitPoints>
+  <FlowRoot>
+    <ID>resource_load</ID>
+    <State type="rage__StateResourceLoader">
+      <Resources>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>pausemenu_textures</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>pm_background</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>generic_textures</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>pm_tiles_help</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>pm_tiles_help_mp</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_GENERAL</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_BLACKJACK</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_DOMINOES</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_FISHING</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_FIVE_FINGER_FILLET</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_HUNTING</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_OVERVIEW</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_POKER</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_COMBAT</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_CRIME</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_HORSE</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>HELP_ACTIVITIES_POKER_MP</Name>
+        </Item>
+        <Item type="rage__fwuiTextureDictionaryDependencyResource">
+          <Name>help_standalone_mp</Name>
+        </Item>
+        <Item type="rage__fwuiTextDependencyResource">
+          <Name>HELP</Name>
+        </Item>
+        <Item type="UIObjectSceneStreamingDependencyResource">
+          <Name>help/index_mp</Name>
+        </Item>
+        <Item type="UIObjectSceneStreamingDependencyResource">
+          <Name>help/sub_categories_index</Name>
+        </Item>
+        <Item type="UIObjectSceneStreamingDependencyResource">
+          <Name>help/articles_screen</Name>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_index_tile</Name>
+          <Template>
+            <Id>help_index_tile</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_index_tile_large</Name>
+          <Template>
+            <Id>help_index_tile_large</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_index_tile_bottom</Name>
+          <Template>
+            <Id>help_index_tile_bottom</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_111</Name>
+          <Template>
+            <Id>help_layout_111</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_112</Name>
+          <Template>
+            <Id>help_layout_112</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_121</Name>
+          <Template>
+            <Id>help_layout_121</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_122</Name>
+          <Template>
+            <Id>help_layout_122</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_211</Name>
+          <Template>
+            <Id>help_layout_211</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_212</Name>
+          <Template>
+            <Id>help_layout_212</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_221</Name>
+          <Template>
+            <Id>help_layout_221</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/script_layout_222</Name>
+          <Template>
+            <Id>help_layout_222</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/subcategory</Name>
+          <Template>
+            <Id>subcategory_item</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/article</Name>
+          <Template>
+            <Id>article_item</Id>
+          </Template>
+        </Item>
+        <Item type="UITemplateStreamingDependencyResource">
+          <Name>help/article_with_image</Name>
+          <Template>
+            <Id>article_image_item</Id>
+          </Template>
+        </Item>
+        <Item type="uiFeedbackContextStreamingDependencyResource">
+          <Name>pause_menu_article_feedback</Name>
+        </Item>
+      </Resources>
+    </State>
+    <LinkMap>
+      <Item key="next">
+        <Target>input_context_switch</Target>
+      </Item>
+    </LinkMap>
+    <Children>
+      <Item>
+        <ID>input_context_switch</ID>
+        <State type="StateSetInputContext">
+          <ContextType>FRONTEND</ContextType>
+        </State>
+        <LinkMap>
+          <Item key="next">
+            <Target>reset_input</Target>
+          </Item>
+        </LinkMap>
+        <Children>
+          <Item>
+            <ID>reset_input</ID>
+            <State type="StateRestartInputs"/>
+            <LinkMap>
+              <Item key="next">
+                <Target>^.^.help_index</Target>
+              </Item>
+            </LinkMap>
+            <Guid>efcebffb-40b2-44ed-b4b3-715b5a62da3a</Guid>
+          </Item>
+        </Children>
+        <Guid>9fd5ae0c-422a-4577-becd-6cc19675e8be</Guid>
+      </Item>
+      <Item>
+        <ID>help_index</ID>
+        <State type="StateDispatchScriptEventDecorator">
+          <Channel>SCRIPT_HELP</Channel>
+          <Event>
+            <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+            <HashParameter>HELP_INDEX</HashParameter>
+          </Event>
+          <DispatchOnFocusGained value="true"/>
+          <InnerState type="StateUIObjectStreamedSceneHost">
+            <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_PAGE_HOST_ANIM.PAUSEMENU_PAGE_HOST</ParentPath>
+            <HideSceneOnAttachment value="true"/>
+            <EnterAnimation>pausemenu_submenu_enter</EnterAnimation>
+            <ExitAnimation>pausemenu_submenu_exit</ExitAnimation>
+            <FocusGainedAnimation>pausemenu_submenu_enter</FocusGainedAnimation>
+            <FocusLostAnimation>pausemenu_submenu_exit</FocusLostAnimation>
+            <RestartInputsOnRemove value="true"/>
+            <TransitionModule>
+              <PlayFocusGainedAnimationOnEnter value="false"/>
+              <PlayFocusLostAnimationOnExit value="false"/>
+            </TransitionModule>
+            <SceneName>help/index_mp</SceneName>
+          </InnerState>
+        </State>
+        <LinkMap>
+          <Item key="back">
+            <Target>exit</Target>
+            <LinkType type="rage__fwuiLinkTypeBackward"/>
+            <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+          </Item>
+          <Item key="to_subcategories">
+            <Target>subcategories</Target>
+            <LinkType type="rage__fwuiLinkTypeForward"/>
+          </Item>
+          <Item key="to_articles">
+            <Target>articles_input_context.articles_screen</Target>
+            <LinkType type="rage__fwuiLinkTypeForward"/>
+          </Item>
+        </LinkMap>
+        <Children>
+          <Item>
+            <ID>articles_input_context</ID>
+            <State type="StateSetInputContext">
+              <ContextType>HELP_ARTICLE</ContextType>
+            </State>
+            <Children>
+              <Item>
+                <ID>articles_screen</ID>
+                <State type="StateDispatchScriptEventDecorator">
+                  <Channel>SCRIPT_HELP</Channel>
+                  <Event>
+                    <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                    <HashParameter>HELP_ARTICLES</HashParameter>
+                  </Event>
+                  <DispatchOnFocusGained value="true"/>
+                  <InnerState type="StateUIObjectStreamedSceneHost">
+                    <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_PAGE_HOST_ANIM.PAUSEMENU_PAGE_HOST</ParentPath>
+                    <HideSceneOnAttachment value="true"/>
+                    <FocusGainedAnimation>pausemenu_submenu_enter</FocusGainedAnimation>
+                    <FocusLostAnimation>pausemenu_submenu_exit</FocusLostAnimation>
+                    <RestartInputsOnRemove value="true"/>
+                    <SceneName>help/articles_screen</SceneName>
+                  </InnerState>
+                </State>
+                <LinkMap>
+                  <Item key="back">
+                    <Target>^.^</Target>
+                    <LinkType type="rage__fwuiLinkTypeBackward"/>
+                  </Item>
+                </LinkMap>
+                <Guid>4dedbfad-35c5-479b-9f5f-02e831c47ad9</Guid>
+              </Item>
+            </Children>
+            <Guid>b69eb1f0-130e-4b25-ba34-db5256b1e298</Guid>
+          </Item>
+          <Item>
+            <ID>subcategories</ID>
+            <State type="StateDispatchScriptEventDecorator">
+              <Channel>SCRIPT_HELP</Channel>
+              <Event>
+                <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                <HashParameter>HELP_SUBCATEGORIES</HashParameter>
+              </Event>
+              <DispatchOnFocusGained value="true"/>
+              <InnerState type="StateUIObjectStreamedSceneHost">
+                <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_PAGE_HOST_ANIM.PAUSEMENU_PAGE_HOST</ParentPath>
+                <HideSceneOnAttachment value="true"/>
+                <FocusGainedAnimation>pausemenu_submenu_enter</FocusGainedAnimation>
+                <FocusLostAnimation>pausemenu_submenu_exit</FocusLostAnimation>
+                <RestartInputsOnRemove value="true"/>
+                <SceneName>help/sub_categories_index</SceneName>
+              </InnerState>
+            </State>
+            <LinkMap>
+              <Item key="back">
+                <Target>^</Target>
+                <LinkType type="rage__fwuiLinkTypeBackward"/>
+              </Item>
+              <Item key="to_articles">
+                <Target>articles_nested_input_context.articles_screen_nested</Target>
+                <LinkType type="rage__fwuiLinkTypeForward"/>
+              </Item>
+            </LinkMap>
+            <Children>
+              <Item>
+                <ID>articles_nested_input_context</ID>
+                <State type="StateSetInputContext">
+                  <ContextType>HELP_ARTICLE</ContextType>
+                </State>
+                <Children>
+                  <Item>
+                    <ID>articles_screen_nested</ID>
+                    <State type="StateDispatchScriptEventDecorator">
+                      <Channel>SCRIPT_HELP</Channel>
+                      <Event>
+                        <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                        <HashParameter>HELP_ARTICLES</HashParameter>
+                      </Event>
+                      <DispatchOnFocusGained value="true"/>
+                      <InnerState type="StateUIObjectStreamedSceneHost">
+                        <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_PAGE_HOST_ANIM.PAUSEMENU_PAGE_HOST</ParentPath>
+                        <HideSceneOnAttachment value="true"/>
+                        <FocusGainedAnimation>pausemenu_submenu_enter</FocusGainedAnimation>
+                        <FocusLostAnimation>pausemenu_submenu_exit</FocusLostAnimation>
+                        <RestartInputsOnRemove value="true"/>
+                        <SceneName>help/articles_screen</SceneName>
+                      </InnerState>
+                    </State>
+                    <LinkMap>
+                      <Item key="back">
+                        <Target>^.^</Target>
+                        <LinkType type="rage__fwuiLinkTypeBackward"/>
+                      </Item>
+                    </LinkMap>
+                    <Guid>713a39c2-e8cc-49ea-88f1-8f82716643f8</Guid>
+                  </Item>
+                </Children>
+                <Guid>10f9501b-b69b-4f0b-84c4-7eea4ac357ff</Guid>
+              </Item>
+            </Children>
+            <Guid>49e6a30f-fcd5-472f-8616-073425f4f88d</Guid>
+          </Item>
+        </Children>
+        <Guid>db798e4c-5432-4ebc-bb86-8963ab448b54</Guid>
+      </Item>
+      <Item>
+        <ID>articles_direct</ID>
+        <State type="StateSetInputContext">
+          <ContextType>HELP_ARTICLE</ContextType>
+        </State>
+        <Children>
+          <Item>
+            <ID>articles_screen_direct</ID>
+            <State type="StateDispatchScriptEventDecorator">
+              <Channel>SCRIPT_HELP</Channel>
+              <Event>
+                <Type>UISCRIPTEVENTTYPE_NEW_PAGE</Type>
+                <HashParameter>HELP_ARTICLES_DIRECT</HashParameter>
+              </Event>
+              <DispatchOnFocusGained value="true"/>
+              <InnerState type="StateUIObjectStreamedSceneHost">
+                <ParentPath>PAUSEMENU_INDEX.PAUSEMENU_GRID.PAUSEMENU_PAGE_HOST_ANIM.PAUSEMENU_PAGE_HOST</ParentPath>
+                <RestartInputsOnRemove value="true"/>
+                <SceneName>help/articles_screen</SceneName>
+              </InnerState>
+            </State>
+            <LinkMap>
+              <Item key="back">
+                <Target>exit</Target>
+                <LinkType type="rage__fwuiLinkTypeBackward"/>
+                <LinkInfo>LINK_TO_EXTERNAL</LinkInfo>
+              </Item>
+            </LinkMap>
+            <Guid>497c8db5-93ce-4bf4-bdf0-f72da6cf995b</Guid>
+          </Item>
+        </Children>
+        <Guid>f58b18d7-2611-4328-a569-41ba90bfed01</Guid>
+      </Item>
+    </Children>
+    <Guid>d8e43509-6998-4d73-a66d-ada53fc1ff6a</Guid>
+  </FlowRoot>
+</rage__fwuiFlowBlock>
