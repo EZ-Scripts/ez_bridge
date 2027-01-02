@@ -1,0 +1,160 @@
+/* ez_bridge looks: a player's theme on the ez panel windows (ui/looks.js puts [data-ez-look] on <body>).
+ * Only the pages listed in looks.js get it. Without a look nothing here applies.
+ * The same colours as the satchel looks in vorp_inventory (html/css/looks.css there): change both.
+ * To add one: a block here; the name is what SetLook is called with. Textures in ui/looks are our own. */
+
+/* ---- the window ---- */
+
+body[data-ez-look] .window__bg {
+    filter: none;
+    background: linear-gradient(rgba(0, 0, 0, var(--look-shade, 0)), rgba(0, 0, 0, var(--look-shade, 0))), var(--look-tex);
+    -webkit-mask: url(images/background.png) 0 0 / 100% 100% no-repeat;
+    opacity: 0.97;
+}
+body[data-ez-look] .window__smudge { inset: 1.1vh 1.5vh; background: none; opacity: 1; -webkit-mask-image: none; }
+
+/* pop-ups that wear the window's paper (ez_society) */
+body[data-ez-look] .modal__box::before {
+    filter: none;
+    background: linear-gradient(rgba(0, 0, 0, var(--look-shade, 0)), rgba(0, 0, 0, var(--look-shade, 0))), var(--look-tex);
+    -webkit-mask: url(images/background.png) 0 0 / 100% 100% no-repeat;
+}
+
+/* brush boxes: the theme, darkened */
+body[data-ez-look] .box::before {
+    filter: none;
+    background: var(--look-panel);
+    -webkit-mask: url(images/scoreboard_bg_1a.png) 0 0 / 100% 100% no-repeat;
+}
+
+/* dark buttons take the accent, white and red ones stay */
+body[data-ez-look] .btn:not(.btn--primary):not(.btn--confirm)::before {
+    filter: none;
+    background: linear-gradient(rgba(var(--look-accent), 0.34), rgba(var(--look-accent), 0.34)), rgba(12, 11, 11, 0.9);
+    -webkit-mask: url(images/selection_box_bg_1d.png) 0 0 / 100% 100% no-repeat;
+}
+
+/* the hand-drawn frame on hover, in the theme's colour */
+body[data-ez-look] .framed::after {
+    border-image: none;
+    border-color: transparent;
+    background: var(--look-hover) border-box;
+    -webkit-mask-box-image: url(images/hover.png) 10 fill / var(--frame) round;
+}
+
+/* ---- the looks ---- */
+
+body[data-ez-look="saddle"] {
+    --look-accent: 201, 138, 58;
+    --look-hover: #e0a050;
+    --text: #f8ead2;
+    --muted: #cfae85;
+    --dim: #b08f68;
+    --gold: #f0bf5a;
+    --look-panel: rgba(28, 14, 6, 0.72);
+    --look-glow: rgba(160, 88, 40, 0.5);
+    --look-base: #5b3117;
+    --look-tex: radial-gradient(120% 80% at 50% 35%, var(--look-glow), rgba(20, 8, 2, 0.6)), url(looks/grain.png), var(--look-base);
+}
+body[data-ez-look="rail"] {
+    --look-accent: 112, 156, 205;
+    --look-hover: #a9cdf2;
+    --text: #eef4fb;
+    --muted: #9db2ca;
+    --dim: #7f94ae;
+    --gold: #e2c37a;
+    --look-panel: rgba(5, 13, 27, 0.72);
+    --look-glow: rgba(74, 112, 160, 0.5);
+    --look-base: #0e1d35;
+    --look-tex: radial-gradient(100% 70% at 50% 0, var(--look-glow), transparent), repeating-linear-gradient(90deg, rgba(190, 214, 240, 0.055) 0 0.12vh, transparent 0.12vh 1.5vh), var(--look-base);
+}
+body[data-ez-look="saloon"] {
+    --look-accent: 212, 162, 74;
+    --look-hover: #f0c870;
+    --text: #fdf0dc;
+    --muted: #d9b09a;
+    --dim: #bd9180;
+    --gold: #f2c65c;
+    --look-panel: rgba(28, 4, 10, 0.68);
+    --look-glow: rgba(140, 26, 46, 0.35);
+    --look-base: #5e1122;
+    --look-tex: radial-gradient(100% 80% at 50% 40%, var(--look-glow), rgba(8, 0, 4, 0.6)), url(looks/damask.png) 0 0 / 8vh 10vh, var(--look-base);
+}
+body[data-ez-look="marshal"] {
+    --look-accent: 190, 170, 120;
+    --look-hover: #ddcb98;
+    --text: #f2f0ea;
+    --muted: #b3b3ac;
+    --dim: #93958f;
+    --gold: #dcb95e;
+    --look-panel: rgba(13, 15, 17, 0.7);
+    --look-tex: linear-gradient(160deg, rgba(210, 220, 224, 0.2), transparent 38%, rgba(0, 0, 0, 0.45)), url(looks/star.png) 50% 46% / 46vh 46vh no-repeat, url(looks/grain.png), #3b4347;
+}
+body[data-ez-look="outlaw"] {
+    --look-accent: 226, 92, 28;
+    --look-hover: #ff8a3c;
+    --text: #fbeee4;
+    --muted: #b9a294;
+    --dim: #937f73;
+    --gold: #f0b050;
+    --look-panel: rgba(20, 15, 13, 0.82);
+    --look-tex: radial-gradient(75% 26% at 30% 103%, rgba(255, 106, 24, 0.6), transparent), radial-gradient(60% 18% at 85% 102%, rgba(220, 50, 10, 0.55), transparent), url(looks/embers.png) 0 100% / 30vh 30vh repeat-x, url(looks/grain.png), #1f1816;
+}
+body[data-ez-look="rose"] {
+    --look-shade: 0.34; /* darker than on the satchel: big windows with small text */
+    --look-accent: 214, 120, 140;
+    --look-hover: #ffc2cd;
+    --text: #fff3ee;
+    --muted: #ecc4c4;
+    --dim: #d3a4a7;
+    --gold: #ffdc96;
+    --look-panel: rgba(58, 20, 32, 0.6);
+    --look-glow: rgba(190, 100, 116, 0.28);
+    --look-edge: rgba(60, 16, 32, 0.5);
+    --look-base: #84394c;
+    --look-tex: radial-gradient(110% 80% at 50% 40%, var(--look-glow), var(--look-edge)), url(looks/roses.png) 0 0 / 16vh 16vh, var(--look-base);
+}
+body[data-ez-look="snow"] {
+    --look-accent: 184, 58, 58;
+    --look-hover: #ffffff;
+    --text: #ffffff;
+    --muted: #c5d6df;
+    --dim: #a9bec9;
+    --gold: #ffd98a;
+    --look-panel: rgba(16, 34, 45, 0.68);
+    --look-tex: linear-gradient(180deg, rgba(240, 250, 255, 0.5), rgba(240, 250, 255, 0.1) 9%, transparent 18%), radial-gradient(70% 22% at 0 100%, rgba(240, 250, 255, 0.5), transparent), radial-gradient(70% 18% at 100% 100%, rgba(240, 250, 255, 0.42), transparent), url(looks/snow.png) 0 0 / 22vh 22vh, linear-gradient(#35586b, #1d3644);
+}
+body[data-ez-look="satchel"] {
+    --look-panel: rgba(6, 6, 6, 0.58);
+    --look-tex: radial-gradient(95% 75% at 50% 34%, rgba(var(--look-tint), 0.5), rgba(var(--look-tint), 0.1)), #090808;
+}
+body[data-ez-look="satchel"][data-ez-bg="brown"] { --look-tint: 150, 96, 52; --look-accent: 196, 134, 78; --look-hover: #e8b07a; }
+body[data-ez-look="satchel"][data-ez-bg="red"] { --look-tint: 150, 34, 34; --look-accent: 206, 58, 52; --look-hover: #ff8272; }
+body[data-ez-look="satchel"][data-ez-bg="pink"] { --look-tint: 240, 98, 160; --look-accent: 246, 130, 182; --look-hover: #ffc4dd; --muted: #efc3d6; --dim: #d3a0b6; --look-shade: 0.2; --look-tex: radial-gradient(95% 75% at 50% 34%, rgba(var(--look-tint), 0.7), rgba(var(--look-tint), 0.24)), #0d080b; }
+body[data-ez-look="satchel"][data-ez-bg="purple"] { --look-tint: 104, 62, 160; --look-accent: 148, 104, 208; --look-hover: #cdaaff; }
+body[data-ez-look="satchel"][data-ez-bg="gold"] { --look-tint: 150, 118, 44; --look-accent: 206, 166, 72; --look-hover: #f5d584; }
+body[data-ez-look="satchel"][data-ez-bg="blue"] { --look-tint: 52, 88, 140; --look-accent: 98, 146, 206; --look-hover: #a6ceff; }
+body[data-ez-look="satchel"][data-ez-bg="green"] { --look-tint: 74, 108, 50; --look-accent: 128, 170, 92; --look-hover: #c5e8a0; }
+body[data-ez-look="satchel"][data-ez-bg="teal"] { --look-tint: 24, 112, 104; --look-accent: 66, 172, 160; --look-hover: #98ece0; }
+body[data-ez-look="saddle"][data-ez-bg="black"] { --look-base: #26211e; --look-glow: rgba(96, 84, 74, 0.4); --muted: #c0ad97; --dim: #a08f7c; --look-panel: rgba(12, 9, 7, 0.7); }
+body[data-ez-look="saddle"][data-ez-bg="tan"] { --look-shade: 0.25; --look-base: #86592f; --look-glow: rgba(196, 140, 80, 0.45); --muted: #ecd0a6; --dim: #dab98b; --look-panel: rgba(44, 24, 8, 0.74); }
+body[data-ez-look="saddle"][data-ez-bg="oxblood"] { --look-base: #571a18; --look-glow: rgba(150, 46, 38, 0.45); --muted: #dcb09a; --dim: #c08f7b; --look-panel: rgba(28, 7, 6, 0.7); }
+body[data-ez-look="rail"][data-ez-bg="forest"] { --look-base: #12291d; --look-glow: rgba(76, 134, 98, 0.45); --look-accent: 112, 176, 134; --look-hover: #abe0bd; --muted: #a3c2ae; --dim: #86a592; --look-panel: rgba(5, 18, 11, 0.7); }
+body[data-ez-look="rail"][data-ez-bg="maroon"] { --look-base: #351219; --look-glow: rgba(154, 70, 84, 0.45); --look-accent: 200, 110, 122; --look-hover: #f0aab4; --muted: #d1a9ae; --dim: #b38a90; --look-panel: rgba(22, 6, 9, 0.7); }
+body[data-ez-look="rail"][data-ez-bg="charcoal"] { --look-base: #1e2023; --look-glow: rgba(122, 128, 136, 0.42); --look-accent: 160, 168, 178; --look-hover: #dfe5ec; --muted: #b0b5bc; --dim: #92979e; --look-panel: rgba(10, 11, 13, 0.7); }
+body[data-ez-look="saloon"][data-ez-bg="bottle"] { --look-base: #0f3a29; --look-glow: rgba(36, 122, 84, 0.35); --muted: #b0cdb4; --dim: #92b39a; --look-panel: rgba(3, 22, 14, 0.7); }
+body[data-ez-look="saloon"][data-ez-bg="purple"] { --look-base: #3a1a59; --look-glow: rgba(112, 56, 160, 0.38); --muted: #ccb2dc; --dim: #ae93c2; --look-panel: rgba(20, 6, 34, 0.7); }
+body[data-ez-look="saloon"][data-ez-bg="midnight"] { --look-base: #142a56; --look-glow: rgba(46, 84, 156, 0.4); --muted: #b0c1de; --dim: #92a5c6; --look-panel: rgba(5, 13, 32, 0.7); }
+body[data-ez-look="rose"][data-ez-bg="lavender"] { --look-base: #5b4787; --look-glow: rgba(150, 126, 200, 0.3); --look-edge: rgba(38, 22, 66, 0.5); --look-accent: 170, 140, 222; --look-hover: #dfcdff; --muted: #d3c6ee; --dim: #b9aad8; --look-panel: rgba(34, 20, 60, 0.6); }
+body[data-ez-look="rose"][data-ez-bg="sage"] { --look-base: #4d6a4c; --look-glow: rgba(140, 170, 130, 0.3); --look-edge: rgba(22, 42, 24, 0.5); --look-accent: 150, 190, 140; --look-hover: #d3efc8; --muted: #cfdfc8; --dim: #b1c5aa; --look-panel: rgba(20, 38, 22, 0.6); }
+body[data-ez-look="rose"][data-ez-bg="dusk"] { --look-base: #41627f; --look-glow: rgba(128, 166, 200, 0.3); --look-edge: rgba(16, 34, 52, 0.5); --look-accent: 130, 176, 214; --look-hover: #c9e6ff; --muted: #c4d8e8; --dim: #a6bed1; --look-panel: rgba(16, 34, 52, 0.6); }
+
+/* ---- their edges ---- */
+
+body[data-ez-look="saddle"] .window__smudge { border: 0.28vh dashed #d9b27a; border-radius: 1.6vh; box-shadow: 0 0 0 0.55vh rgba(25, 10, 2, 0.35), inset 0 0 0 0.55vh rgba(25, 10, 2, 0.3); opacity: 0.75; }
+body[data-ez-look="rail"] .window__smudge { border: 0.16vh solid #b6cbe2; outline: 0.1vh solid #b6cbe2; outline-offset: -0.8vh; opacity: 0.5; }
+body[data-ez-look="saloon"] .window__smudge { border: 0.45vh double #e0b25c; box-shadow: inset 0 0 0 0.9vh rgba(20, 0, 5, 0.35), inset 0 0 0 1.05vh rgba(224, 178, 92, 0.6); opacity: 0.8; }
+body[data-ez-look="marshal"] .window__smudge { border: 0.3vh ridge #b9b3a0; opacity: 0.6; }
+body[data-ez-look="outlaw"] .window__smudge { border: 0.14vh solid; border-image: linear-gradient(0deg, rgba(255, 128, 48, 0.9), rgba(255, 128, 48, 0.12) 55%) 1; }
+body[data-ez-look="rose"] .window__smudge { border: 0.35vh dotted #ffdcd2; border-radius: 1vh; opacity: 0.6; }
+body[data-ez-look="snow"] .window__smudge { border: 0.14vh solid rgba(240, 250, 255, 0.55); }

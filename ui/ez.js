@@ -297,11 +297,16 @@
   }
 
   window.EZ = Object.freeze({
-    version: "2.23.0",
+    version: "2.25.0",
     IN_GAME, RESOURCE, BASE,
     $, esc, post, onMessage,
     toast, sound, confirm,
     picker, closePickers,
     keepNumeric, onEscape,
   });
+
+  // The player's theme on the window, for the pages listed there
+  const looks = document.createElement("script");
+  looks.src = `${BASE}looks.js`;
+  document.head.appendChild(looks);
 })();
