@@ -6,7 +6,7 @@ rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aw
 name 'ez_bridge'
 author 'Rayaan Uddin'
 license 'GPL-3.0-only' -- see LICENSE.md and NOTICE.md
-version '2.19.0'
+version '2.23.0'
 description 'Required by every ez script: the shared NUI look (fonts, images, sounds, ez.css, ez.js / window.EZ) and the native UI modules (native/, by Senexis, GPL v3). The framework bridge comes next.'
 
 -- Every file other ez scripts load through nui://ez_bridge/ui/...

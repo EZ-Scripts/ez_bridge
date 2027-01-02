@@ -2,7 +2,7 @@
 -- From RedM-Native-UI by Senexis (https://github.com/Senexis/RedM-Native-UI), GPL v3, see native/LICENSE.md.
 -- Changed for ez_bridge, 25 Dec 2026: every command removed (/cash, /gold, /tokens, /wallet...), exports MoneySet,
 -- MoneySetId, MoneySetPlace and MoneySetVisible added in their place, the game's counter at the top right switched off, and
--- one of our own (PAN_EzMoney) added to the MP HUD screen, shown while hudVisible is true.
+-- one of our own (PAN_EzMoney) added to the MP HUD screen, shown while hudVisible is true. 31 Dec 2026: cash below $0.
 local exports = NativeExports('Money')
 
 -- Native names vary between native DB versions, so each one is looked up from a
@@ -32,6 +32,7 @@ local INTS = {
     cashBalance = 0, -- in cents
     goldBalance = 0, -- in cents
     roleTokenBalance = 0,
+    cashDigits = 1, -- before the cents, for the place of the minus (1 to 8)
     goldCash = 0, -- the cash of our gold counter, always 0 (masked off)
     -- Room for the gold in the row, 0 = none. Steps of 4, same as in the .ymt
     goldWidth = 0,
@@ -44,6 +45,7 @@ local INTS = {
 }
 local BOOLS = { hudVisible = false, goldVisible = false, roleTokenVisible = true }
 local ID_TEXT = 'idText'
+local MINUS_TEXT = 'minusText'
 
 -- Names MoneySetVisible takes -> value in the container
 local PARTS = { hud = 'hudVisible', gold = 'goldVisible', tokens = 'roleTokenVisible' }
@@ -56,6 +58,12 @@ local AREA = { width = 1040, height = 972 } -- CANVAS_EzMoney: bottom right of t
 
 local wallet = nil -- container handle
 local idEntry = nil -- handle of the text beside the money
+local minusEntry = nil -- handle of the minus in front of the cash
+local cash = nil -- cents as set last, below 0 = owed
+local owes = nil -- whether the minus shows now
+local cashChange = 0 -- counts changes, so only the last one's timer does something
+
+local ROLL_MS = 1500 -- how long the digits roll, room for the old amount is kept that long
 
 -- Gold sits between the cash and the ID: a second game counter of which a mask only shows the gold (CANVAS_EzGold). The row
 -- has to know how wide it is. The game gives every digit the same room, also the narrow 1
@@ -63,7 +71,6 @@ local GOLD = {
     oneDigit = 95, -- 0.00 to 9.99, with the icon and the gap to the cash
     perDigit = 21, -- each digit more before the cents
     step = 4, max = 480,
-    rollMs = 1500, -- how long to keep the room for the old amount while the digits roll
 }
 local goldVisible = false
 local goldChange = 0 -- counts changes, so only the last one's timer does something
@@ -92,6 +99,7 @@ local function getWallet()
     for name, value in pairs(INTS) do AddInt(wallet, name, value) end
     for name, value in pairs(BOOLS) do AddBool(wallet, name, value) end
     idEntry = AddString(wallet, ID_TEXT, '')
+    minusEntry = AddString(wallet, MINUS_TEXT, '')
     return wallet
 end
 
@@ -119,12 +127,54 @@ local function updateGold(old)
     if not old then return placeGold(goldVisible, goldWidth(amount)) end
 
     placeGold(goldVisible, math.max(goldWidth(old), goldWidth(amount)))
-    SetTimeout(GOLD.rollMs, function()
+    SetTimeout(ROLL_MS, function()
         if change == goldChange then placeGold(goldVisible, goldWidth(amount)) end
     end)
 end
 
----Set the balances. The digits roll when one changes.
+---@param cents integer
+---@return integer digits before the cents
+local function countDigits(cents) return #('%d'):format(cents // 100) end
+
+---Show the cash. The game's counter has no minus, so below $0 it shows the amount owed and TXT_EzMinus puts the minus in
+---front. Past $0 it rolls to 0 first, the minus comes or goes there, then it rolls on.
+---@param cents integer below 0 = owed
+---@return boolean changed
+local function setCash(cents)
+    if cents == cash then return false end
+    cash = cents
+    cashChange = cashChange + 1
+    local change = cashChange
+    local container = getWallet()
+    local old = ReadIntFromParent(container, 'cashBalance') or 0
+
+    local function show()
+        local amount = math.abs(cents)
+        local digits = countDigits(amount)
+        owes = cents < 0
+        if not isValid(minusEntry) then minusEntry = AddString(container, MINUS_TEXT, '') end
+        WriteString(minusEntry, owes and '-' or '')
+        WriteIntFromParent(container, 'cashDigits', math.max(digits, countDigits(old))) -- room for the old amount too
+        WriteIntFromParent(container, 'cashBalance', amount)
+        SetTimeout(ROLL_MS, function()
+            if change == cashChange then WriteIntFromParent(container, 'cashDigits', digits) end
+        end)
+    end
+
+    if owes == nil or owes == (cents < 0) or old == 0 then
+        show()
+        return true
+    end
+    WriteIntFromParent(container, 'cashBalance', 0)
+    SetTimeout(ROLL_MS, function()
+        if change ~= cashChange then return end
+        old = 0
+        show()
+    end)
+    return true
+end
+
+---Set the balances. The digits roll when one changes. Cash can be negative.
 ---@param values { cash: number?, gold: number?, tokens: number? } cash and gold as shown (12.5 = $12.50)
 ---@return boolean changed
 local function set(values)
@@ -142,7 +192,8 @@ local function set(values)
         if name == 'goldBalance' then updateGold(old) end
     end
 
-    write('cashBalance', values.cash, 100)
+    local amount = tonumber(values.cash)
+    if amount and setCash(clamp(round(amount * 100), -MAX_INT, MAX_INT)) then changed = true end
     write('goldBalance', values.gold, 100)
     write('roleTokenBalance', values.tokens, 1)
     return changed
@@ -162,7 +213,7 @@ local function setVisible(part, visible)
         if visible then return updateGold(ReadIntFromParent(getWallet(), 'goldBalance')) end
         goldChange = goldChange + 1
         local change = goldChange
-        SetTimeout(GOLD.rollMs, function() -- let it roll to 0 first
+        SetTimeout(ROLL_MS, function() -- let it roll to 0 first
             if change == goldChange then placeGold(false) end
         end)
         return

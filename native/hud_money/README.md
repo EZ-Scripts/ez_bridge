@@ -6,6 +6,9 @@
 
 The game's own cash and gold counter, at the bottom right of the screen. Order: cash, gold, ID. The digits roll
 when a value changes. Without gold, the cash moves up to the ID.
+The game's counter has no minus. Below $0 it shows the amount owed, and a minus (`TXT_EzMinus`) goes in front, placed by the
+number of digits (`cashDigits`). Red digits aren't possible: the game can't recolour its counter, and as a mask over a red box it
+lets the whole box through.
 
 | Export | What it does |
 | --- | --- |
@@ -17,7 +20,8 @@ when a value changes. Without gold, the cash moves up to the ID.
 
 Display only: it never reads or changes a player's real money. ez_hud feeds it, so other scripts don't need to call
 anything. The data is in `ScriptDatastoreRoot.HudMoney` (`cashBalance`, `goldBalance` in cents, `roleTokenBalance`,
-`goldVisible`, `roleTokenVisible`, `hudVisible`, `idText`, and for our gold `goldCash`, `goldWidth`, `goldLeft`).
+`goldVisible`, `roleTokenVisible`, `hudVisible`, `idText`, `cashDigits`,
+`minusText`, and for our gold `goldCash`, `goldWidth`, `goldLeft`).
 
 The game's own counter always puts gold left of the cash. So the first counter has its gold off, and `CANVAS_EzGold` holds a
 second one with 0 cash, of which a mask (`RECT_EzGoldMask`) only shows the gold. Both roll like the game does. The script
