@@ -297,7 +297,7 @@
   }
 
   window.EZ = Object.freeze({
-    version: "2.25.0",
+    version: "2.28.0",
     IN_GAME, RESOURCE, BASE,
     $, esc, post, onMessage,
     toast, sound, confirm,

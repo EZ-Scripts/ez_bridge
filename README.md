@@ -36,6 +36,36 @@ everything the ez scripts share:
 
    The script gives and takes the NUI focus itself.
 
+   **Hands-on steps** (2.26.0, for tutorials; `EzWalkthrough.hasTasks` is true when it's there). The part in the frame can be
+   clicked and typed in, everything else can't. `ez_consumables/html/tutorial.js` is the example. Extra fields of a step, all
+   optional:
+
+   ```js
+   {
+       task: { // the step waits for this
+           html: "Press <b>+ New</b>",
+           done: () => boolean, // looked at about 8 times a second, keep it light
+           auto: () => {}, // the "Do it for me" button. Without it the button says "Skip this"
+           next: true, // moves on by itself once it's done
+           wait: true, // auto needs a moment (an answer from a server)
+       },
+       free: true, // no task, but the part can be tried out
+       more: () => rect, // opened by the part, such as a suggestion list: also in the frame
+       side: "left", // card beside the part ("left" / "right") when there is room
+       enter: () => {}, // each time the step is shown, e.g. to scroll to the part
+       noBack: true, // no Back button, when the step before can't be shown again
+   }
+   ```
+
+   Extra options of `start`: `confirmLeave` (Skip and Escape ask first), `leaveLabel`, `lastLabel`. `onFinish(isSkipped)` tells
+   Skip from the last step. `EzWalkthrough.pause(true / false)` takes it off the screen for a moment (a preview in game).
+   The script itself has to make sure nothing done in a tutorial reaches the server.
+
+   **Tutorials** (`ui/tutorial.js`, 2.27.0, `EzTutorial`): what the tutorials in admin panels share. `create()` runs the
+   Tutorial button, the window to pick a lesson, and starting and ending one. `at(find, step)` makes a step about a part of the
+   panel, `fill(el, value)` sets a field like typing would. Needs ez.css, ez.js and the walkthrough. Used by ez_consumables,
+   ez_itemcreator, ez_crafting and ez_stores (`html/tutorial.js`). Since 2.28.0 parts in a list inside a scrolling editor work too.
+
 7. **Shown once** (`server/seen.lua`, 2.16.0), server exports: `exports.ez_bridge:SeenHas(source, name)` and
    `:SeenSet(source, name)`. One number per account and name, in ez_bridge's KVP storage (the server's `db` folder).
 

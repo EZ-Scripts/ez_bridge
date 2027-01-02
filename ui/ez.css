@@ -497,3 +497,8 @@ body.busy, body.busy * { cursor: progress !important; }
 .seg__btn { padding: 0.6vh 2vh; color: var(--muted); }
 .seg__btn.active { color: #111; background: var(--gold); }
 
+/* Picking a lesson (tutorial.js) */
+.ez-lesson { display: flex; align-items: center; gap: 1.6vh; padding: 1.2vh 1.4vh; background: rgba(255, 255, 255, 0.05); }
+.ez-lesson > div { flex: 1; min-width: 0; }
+.ez-lesson b { display: block; font-weight: 700; font-size: 1.6vh; }
+.ez-lesson small { color: var(--muted); font-size: 1.35vh; }

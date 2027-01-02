@@ -57,6 +57,18 @@
 .ez-walk__card.is-below .ez-walk__arrow { top: -0.6vh; }
 .ez-walk.is-centred .ez-walk__arrow { display: none; }
 
+/* beside the box (step.side) */
+.ez-walk__card.is-left .ez-walk__arrow, .ez-walk__card.is-right .ez-walk__arrow { margin: -0.8vh 0 0; }
+.ez-walk__card.is-left .ez-walk__arrow { right: -0.6vh; }
+.ez-walk__card.is-right .ez-walk__arrow { left: -0.6vh; }
+
+/* a hands-on step: only the hole lets clicks through */
+.ez-walk__wall { display: none; position: absolute; }
+.ez-walk.is-open { pointer-events: none; }
+.ez-walk.is-open .ez-walk__wall { display: block; pointer-events: auto; }
+.ez-walk.is-open .ez-walk__card { pointer-events: auto; }
+.ez-walk.is-open .ez-walk__spot { border-color: #d9b45a; }
+
 .ez-walk__title { font: 400 2.4vh/1.4 EzWalkTitle, serif; letter-spacing: 0.1vh; text-transform: uppercase; }
 .ez-walk__text { margin: 0.6vh 0 1.8vh; color: #d8d4ce; }
 .ez-walk__text b { color: #fff; font-weight: 700; }
@@ -72,10 +84,37 @@
     line-height: 1.35;
 }
 
+.ez-walk__task {
+    display: flex;
+    align-items: flex-start;
+    gap: 1vh;
+    margin: -0.6vh 0 1.8vh;
+    padding: 0.9vh 1.1vh;
+    background: rgba(217, 180, 90, 0.14);
+    color: #f0dcae;
+}
+.ez-walk__task > i { position: relative; flex-shrink: 0; width: 1.7vh; height: 1.7vh; margin-top: 0.4vh; border: 0.15vh solid #d9b45a; }
+.ez-walk__task b { color: #fff; font-weight: 700; }
+.ez-walk__task.is-done { background: rgba(159, 194, 126, 0.16); color: #cfe3bd; }
+.ez-walk__task.is-done > i { border-color: #9fc27e; background: #9fc27e; }
+.ez-walk__task.is-done > i::after {
+    content: "";
+    position: absolute;
+    left: 0.45vh;
+    top: 0.1vh;
+    width: 0.45vh;
+    height: 0.9vh;
+    border: solid #16200e;
+    border-width: 0 0.2vh 0.2vh 0;
+    transform: rotate(45deg);
+}
+
 .ez-walk__foot { display: flex; align-items: center; gap: 1vh; }
 .ez-walk__dots { display: flex; gap: 0.7vh; margin-right: auto; }
 .ez-walk__dots i { width: 0.8vh; height: 0.8vh; background: #77736d; transform: rotate(45deg); }
 .ez-walk__dots i.is-on { background: #c4151c; }
+
+.ez-walk__count { color: #a7a29b; font-size: 1.4vh; }
 
 .ez-walk button { border: 0; outline: 0; background: none; color: inherit; cursor: pointer; }
 .ez-walk [hidden] { display: none; }
@@ -102,3 +141,7 @@
     background-size: 100% 100%;
 }
 .ez-walk__btn--next:hover::before { filter: brightness(0.85); }
+.ez-walk__btn--next.is-waiting, .ez-walk__btn--next.is-waiting:hover { color: #fff !important; }
+.ez-walk__btn--next.is-waiting { background: rgba(255, 255, 255, 0.08) !important; }
+.ez-walk__btn--next.is-waiting:hover { background: rgba(255, 255, 255, 0.16) !important; }
+.ez-walk__btn--next.is-waiting::before { display: none; }
